@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an idea for the simulator, database or combo guide
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should the project do, and who would it help (beginners, competitive players)?
+    validations:
+      required: true

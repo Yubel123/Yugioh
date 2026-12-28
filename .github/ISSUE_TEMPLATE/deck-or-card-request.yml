@@ -1,0 +1,20 @@
+name: Deck or card request
+description: Ask for a deck, archetype or card to be added to the simulator
+labels: ["enhancement"]
+body:
+  - type: input
+    id: deck
+    attributes:
+      label: Deck / archetype / card
+    validations:
+      required: true
+  - type: textarea
+    id: list
+    attributes:
+      label: Deck list
+      description: Main / Extra / Side, or a link to a public deck list (no private editor links).
+  - type: textarea
+    id: combos
+    attributes:
+      label: Key combos
+      description: Optional – the lines you want to practice.

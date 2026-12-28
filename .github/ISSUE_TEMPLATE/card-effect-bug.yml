@@ -1,0 +1,32 @@
+name: Card effect / ruling bug
+description: The simulator handles a card or rule incorrectly
+labels: ["bug", "card effect"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card name
+      placeholder: e.g. Light and Darkness Ritual
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Official card text
+      description: Paste the exact text (English).
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the simulator did
+      description: Steps to reproduce (deck, starting hand, actions).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Link a ruling if you have one.
+    validations:
+      required: true
