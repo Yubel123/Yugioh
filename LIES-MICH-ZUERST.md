@@ -1,0 +1,37 @@
+# Yu-Gi-Oh!-Kontext für Claude – zuerst lesen
+
+Gespeichert am 28.12.2026. Hauptablage: **GitHub-Repo Yubel123/Yugioh** (öffentlich). Kopie beim Nutzer: Downloads → Claude Code → Yugioh.
+Regel (Nutzerwunsch 28.12.2026): Braucht Claude Kontext, liest es zuerst dieses Repo, um zu sehen, was zuletzt gemacht wurde. Nach jeder Arbeit hier auf den neuen Stand bringen, committen und auf `main` pushen: Notizen ersetzen, neues Gespräch in `gespraech-<datum>.md` dazulegen, diese Datei unter „Letzter Stand" anpassen.
+**Öffentlich – nie ins Repo:** Nexus-Editor-Links, Duell-Logs und Auswertungen gegen den Gegner (Name ersetzt durch „Gegner"), E-Mail-Adresse, Rohprotokolle, Schlüssel. Diese Daten liegen nur privat in `/areas/` (Cloud-Gedächtnis) und in der Zip beim Nutzer.
+Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor der Arbeit lesen und befolgen. (Stand 28.12.: noch nicht da.)
+
+## Inhalt
+| Pfad | Was |
+|---|---|
+| `gespraech.md` | Lesbare Fassung des ganzen Gesprächs (01.–28.12.2026): Nutzer, Claude, Werkzeugaufrufe als Kurzzeile |
+| `notizen/` | Arbeitsnotizen (bisher `notizen/` in der Cloud). Einstieg: `notizen/yugioh-links.md` (Nexus-Links, Regeln, Banlist) |
+| `skills/update`, `skills/eval-duel` | Eigene Skills (`/update`, Duell-Auswertung) |
+| `einstellungen/CLAUDE.md` | Globale Nutzerpräferenz (ausdiskutieren statt zustimmen) |
+| `combo-simulator/` | Quellcode des Combo-Simulators (index.html, tools/build.py, tools/nexus_scan.json, tools/manual_cards.json). cards.json, decks.json und img/ sind Build-Ausgabe: `cd combo-simulator && python3 tools/build.py` |
+
+## Nutzer und Regeln
+- Deutsch antworten. Spielt auf Dueling Nexus als yubel12322. Hauptgegner: Gegner.
+- Decks: Blue-Eyes (Hauptdeck), Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad.
+- Kartentexte immer nachschlagen (db.ygoprodeck.com), nie aus dem Gedächtnis. OPT beachten. Main, Extra und Side betrachten.
+- Decklisten immer zuerst per Opera aus den Nexus-Links neu einlesen (neue Tabs; bestehende Editor-Tabs nie neu laden).
+- Banlist bei jeder Empfehlung prüfen; neue OCG-/β-Karten ausgenommen.
+- Nicht jedes Mal um Erlaubnis fragen, einfach machen.
+- Grenzen: nichts kaufen, nicht einloggen, Cardmarket-Wants nicht ändern, keine Bot-Schutz-Umgehung, E-Mail des Nutzers nie nach außen.
+- Ideen ausdiskutieren, Ergebnis kurz festhalten.
+
+## Letzter Stand (14.12.2026, gespeichert 28.12.)
+- **Slifer Rolad**, Scan 8: Main 40, Extra 14 (1 Platz frei), Side 12. Guardian Slime und Egyptian God Slime sind raus. Kuriboh - Multiply! 3, Mind Shuffle 2, W:P Fancy Ball neu. Details: `notizen/slifer-deck.md`.
+- **Combo-Simulator**, Version 13, mit allen 5 Decks: https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
+  - Bei jedem Update alle Nexus-Listen neu einlesen, `python3 tools/build.py`, neu veröffentlichen.
+  - Neue OCG-Karten: Nexus-ID ≠ ygoprodeck-ID, also nach dem Namen suchen. Verweise stehen in `tools/manual_cards.json`.
+- Andere 4 Decks: am 14.12. unverändert.
+- **Offen:**
+  - Slifer: 1 freier Extra-Platz (Ideen: C104, Rang 8 wie Number 38).
+  - Slifer: nur 1 LaD Ritual.
+  - Slifer: Testhände.
+  - Cardmarket-Suchliste (`notizen/cardmarket-suchliste.md`).

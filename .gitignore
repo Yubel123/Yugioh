@@ -1,0 +1,7 @@
+# Build-Ausgabe von combo-simulator/tools/build.py (neu erzeugen mit: cd combo-simulator && python3 tools/build.py)
+combo-simulator/img/
+combo-simulator/cards.json
+combo-simulator/decks.json
+__pycache__/
+*.pyc
+.env

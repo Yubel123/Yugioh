@@ -1,0 +1,12 @@
+{
+ "_comment": "Nexus-IDs, die die Kartendatenbank nicht kennt. alias = ID derselben Karte in der Datenbank (Counterattack Hand/Lightning Blast: Nexus 1002640xx = ygoprodeck 1004570xx, seit 13.12.2026 dort mit Bild).",
+ "10000026": {
+  "alias": "10000020"
+ },
+ "100264005": {
+  "alias": "100457005"
+ },
+ "100264006": {
+  "alias": "100457006"
+ }
+}
