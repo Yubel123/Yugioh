@@ -115,6 +115,8 @@ Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version �
 - **Linie:** Mo Ye (Mikumari oder Swordsoul-Karte zeigen) → Token → Chixiao, 1 ziehen → Chixiao sucht Emergence → Emergence sucht Mikumari (Wyrm, weil Synchro auf dem Feld) → Falle setzen, Mikumari nimmt sie zurück. Nach First Penguins Sucheffekt geht Chixiao nicht (nur WATER).
 - Dominus Purge ist kein Ersatz: Aus der Hand sperrt es DARK/WATER/FIRE, also Mikumari und Akasuna.
 
+- **Cardmarket-Wants (29.12.2026):** `decks/ashtra-cardmarket-wants.txt` = englische Preisliste 1:1 (35 verschiedene, 66 Karten, ohne Swordsoul). Der Nutzer legt die Wants-Liste selbst an und fügt den Text ein; danach per Mehrfachbearbeitung Sprache Englisch setzen.
+
 ## Offen
 - Testhände und Duelle; Verhältnis Tamayori/First Penguin beobachten.
 - Im Simulator kommen nur Main-Karten auf die Starthand; Side-Karten sind dort nur einsehbar (wie bei allen Decks).
