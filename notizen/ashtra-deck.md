@@ -102,7 +102,7 @@ Ashtra ist im Simulator (seit Version 14, aktuelle Liste seit Version 15). Nur b
 
 ## Kaufliste und Budget-Version (29.12.2026)
 Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version ≈ 566 € inkl. Versand, gewählte Version mit Harmonia ≈ 236 €, ganz ohne Harmonia ≈ 119 €.
-- **Englische Karten (29.12.2026, einzeln auf Cardmarket abgelesen):** ≈ 262 € inkl. Versand (Main 222,42 · Extra 5,03 · Side 34,28), Dokument „Ashtra Kaufversion – Preisliste englische Karten“. Harmonia 3× 35 € aus Portugal.
+- **Volle Liste 1:1 mit englischen Karten (29.12.2026):** ≈ 636 € inkl. Versand (Main 370,36 · Extra 8,86 · Side 256,37 mit 11 Karten), Dokument „Ashtra – Preisliste mit Versand (englische Karten)“. Ohne Swordsoul: Der Nutzer passt die Liste später selbst an und schickt dann seine Budgetliste. Bis dahin nichts daran ändern.
 - **Fehler in der ersten Preisliste:** Typhoon stand mit 0,66 € (Datenbank) drin, real ab 7 € (deutsch) bzw. 9,49 € (englisch). Außerdem hat GreenCraw18 nur 1 Mikumari und skieeq nur 2 Akasuna. Die ≈ 236 € sind also rund 25 € zu niedrig. ygoprodeck-Preisen nicht trauen, immer auf Cardmarket nachsehen.
 - **Kostentreiber:** 3× Dominus Impulse (128 €), 3× Fydraulis Harmonia (118 €), 2× Pot of Sloth (104 €), 2× Hey, Space Trunade! (98 €) = 79 %.
 - **Ohne Tamayori/Yoami gerechnet** (noch nicht auf Deutsch/Englisch). Kommt Tamayori, konkurriert sie mit Mo Ye um die Normalbeschwörung: dann neu entscheiden.
