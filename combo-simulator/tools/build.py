@@ -20,6 +20,7 @@ def curl_json(url):
         return {}
 
 
+TOKENS = [20001444]  # Swordsoul Token: created by effects, facts are in index.html (TOKENS)
 MANUAL = json.load(open(os.path.join(HERE, 'manual_cards.json'))) if os.path.exists(os.path.join(HERE, 'manual_cards.json')) else {}
 
 
@@ -95,7 +96,7 @@ def main():
     byname = {c['name']: slim(c) for c in cards.values()}
     json.dump(byname, open(os.path.join(ROOT, 'cards.json'), 'w'), ensure_ascii=False)
     os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
-    for c in byname.values():
+    for c in [*byname.values(), *({'id': i} for i in TOKENS)]:
         p = os.path.join(ROOT, 'img', f'{c["id"]}.jpg')
         if not os.path.exists(p):
             subprocess.run(['curl', '-s', '-o', p, f'https://images.ygoprodeck.com/images/cards_small/{c["id"]}.jpg'])

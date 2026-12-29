@@ -98,9 +98,12 @@ Nur Tamayori als Normalbeschwörung → Mikumari aus dem Deck → Mikumari sucht
 Ashtra ist im Simulator (seit Version 14, aktuelle Liste seit Version 15). Nur bei diesem Deck gibt es einen Phasen-Knopf: Main Phase 1 → End Phase → Zug des Gegners → End Phase des Gegners. 1×/Zug-Effekte und Sperren setzen sich dabei zurück; im Gegnerzug gibt es nur gesetzte Fallen, Quick-Effekte und Trigger.
 - Durchgespielt: Penguin → Mikumari → Yoa → Domain, im Gegnerzug Domain + Mikumari → Ashtraya · Ashtrashen → Akasuna + Kuzuha, Howl + Akasuna → Susanoo samt End Phase · Web, Shenshen, Prosperity, Fydraulis, Packbit, Sperre durch Dominus Impulse aus der Hand.
 - Grenzen: keine Gegnerkarten auf dem Feld (Teileffekte auf Gegnerkarten „Überspringen“); Prosperity zeigt das ganze Deck statt der obersten 3/6 Karten; Kuzuhas Zerstörung, Dragites Aufdecken und Wind Pegasus’ Zerstörung sind ausgeblendet, weil sie nur gegen Gegnerkarten sinnvoll sind; Fydraulis’ und Prosperitys Nachteile stehen nur als Hinweis da.
+- **Kaufversion (seit Version 16):** eigenes Deck `ashtra-kauf`, aus `decks/ashtra-kaufversion.ydk` (kein Nexus-Deck). Neu: Swordsoul Token (verschwindet beim Verlassen des Feldes, sperrt das Extra Deck auf Synchro), Mo Ye, Emergence, Chixiao, Dark Ruler No More. Durchgespielt: Mo Ye → Token → Chixiao → Emergence → Mikumari. Nicht getestet: Penguins WATER-Sperre gegen Chixiao.
 
 ## Kaufliste und Budget-Version (29.12.2026)
 Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version ≈ 566 € inkl. Versand, gewählte Version mit Harmonia ≈ 236 €, ganz ohne Harmonia ≈ 119 €.
+- **Englische Karten (29.12.2026, einzeln auf Cardmarket abgelesen):** ≈ 262 € inkl. Versand (Main 222,42 · Extra 5,03 · Side 34,28), Dokument „Ashtra Kaufversion – Preisliste englische Karten“. Harmonia 3× 35 € aus Portugal.
+- **Fehler in der ersten Preisliste:** Typhoon stand mit 0,66 € (Datenbank) drin, real ab 7 € (deutsch) bzw. 9,49 € (englisch). Außerdem hat GreenCraw18 nur 1 Mikumari und skieeq nur 2 Akasuna. Die ≈ 236 € sind also rund 25 € zu niedrig. ygoprodeck-Preisen nicht trauen, immer auf Cardmarket nachsehen.
 - **Kostentreiber:** 3× Dominus Impulse (128 €), 3× Fydraulis Harmonia (118 €), 2× Pot of Sloth (104 €), 2× Hey, Space Trunade! (98 €) = 79 %.
 - **Ohne Tamayori/Yoami gerechnet** (noch nicht auf Deutsch/Englisch). Kommt Tamayori, konkurriert sie mit Mo Ye um die Normalbeschwörung: dann neu entscheiden.
 - **Entschieden (29.12.2026): Harmonia bleibt, Impulse geht raus.** Kaufversion (Import-Datei `decks/ashtra-kaufversion.ydk`):
