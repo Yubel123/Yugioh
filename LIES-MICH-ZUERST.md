@@ -26,7 +26,7 @@ Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor
 - Ideen ausdiskutieren, Ergebnis kurz festhalten.
 
 ## Letzter Stand (29.12.2026)
-- **Ashtra** (neu, 29.12.): eigenes Nexus-Deck, Main 40, Extra 15, Side 15; mit Tamayori 3 und Yoami (beide noch ohne TCG-Datum). Details `notizen/ashtra-deck.md`, Import-Datei `decks/ashtra.ydk`. Günstigere Kaufversion ohne Tamayori/Yoami/Impulse: `decks/ashtra-kaufversion.ydk`.
+- **Ashtra** (neu, 29.12.): eigenes Nexus-Deck, Main 40, Extra 15, Side 15; mit Tamayori 3 und Yoami (beide aus Immortal Phoenix, TCG voraussichtlich 28.01.2027). Details `notizen/ashtra-deck.md`, Import-Datei `decks/ashtra.ydk`. Günstigere Kaufversion ohne Tamayori/Yoami/Impulse: `decks/ashtra-kaufversion.ydk`.
 - **Slifer Rolad**, Scan 9 (29.12.): Main 40, Extra 15 (neu: Firewall Dragon), Side 12. Guardian Slime und Egyptian God Slime sind raus. Kuriboh - Multiply! 3, Mind Shuffle 2, W:P Fancy Ball neu. Details: `notizen/slifer-deck.md`.
 - **Combo-Simulator**, Version 16, mit 7 Decks (neu: „Ashtra Kaufversion“ mit Swordsoul und Spielmarken; bei beiden Ashtra-Decks auch End Phase und Zug des Gegners): https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
   - Bei jedem Update alle Nexus-Listen neu einlesen, `python3 tools/build.py`, neu veröffentlichen.

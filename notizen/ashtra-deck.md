@@ -106,6 +106,7 @@ Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version �
 - **Fehler in der ersten Preisliste:** Typhoon stand mit 0,66 € (Datenbank) drin, real ab 7 € (deutsch) bzw. 9,49 € (englisch). Außerdem hat GreenCraw18 nur 1 Mikumari und skieeq nur 2 Akasuna. Die ≈ 236 € sind also rund 25 € zu niedrig. ygoprodeck-Preisen nicht trauen, immer auf Cardmarket nachsehen.
 - **Kostentreiber:** 3× Dominus Impulse (128 €), 3× Fydraulis Harmonia (118 €), 2× Pot of Sloth (104 €), 2× Hey, Space Trunade! (98 €) = 79 %.
 - **Ohne Tamayori/Yoami gerechnet** (noch nicht auf Deutsch/Englisch). Kommt Tamayori, konkurriert sie mit Mo Ye um die Normalbeschwörung: dann neu entscheiden.
+- **TCG-Termin Tamayori/Yoami (geprüft 29.12.2026):** Beide sind aus dem OCG-Set Immortal Phoenix (IMPH-JP018 und IMPH-JP039). Das TCG-Set Immortal Phoenix erscheint in Europa am 28.01.2027 (Konami). Auf der englischen Kartenliste (Yugipedia) standen die beiden noch nicht namentlich, also wahrscheinlich, aber nicht bestätigt. Danach Preislisten ergänzen.
 - **Entschieden (29.12.2026): Harmonia bleibt, Impulse geht raus.** Kaufversion (Import-Datei `decks/ashtra-kaufversion.ydk`):
   - Main (40): 3 Akasuna, 3 Mikumari, 3 Yoa, 3 First Penguin, 3 Fydraulis Harmonia, 3 Swordsoul of Mo Ye, 3 Fuwalos, 3 Ash, 3 Ghost Ogre, 1 Droll, 2 Swordsoul Emergence, 2 Ashtrashen, 1 Terraforming, 2 Domain, 1 Howl, 1 Web, 3 Impermanence
   - Extra (15): Nexus-Liste mit S:P statt Yoami und Swordsoul Grandmaster - Chixiao statt Packbit
