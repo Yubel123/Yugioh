@@ -1,13 +1,75 @@
 # Ashtra Deck
-Stand: 29.12.2026 (Scan 1). Quelle: eigenes Nexus-Deck „Ashtra“ (Link privat): **Main 40 / Extra 15 / Side 15.** Import-Datei: `decks/ashtra.ydk` (= Nexus-Liste). Im Combo-Simulator seit 29.12.2026 (aktuell Version 15).
-Banlist TCG (ygoprodeck, 29.12.2026): Droll, Terraforming, Pot of Prosperity limitiert, je 1× → legal. **Noch ohne TCG-Datum (OCG 31.10.2026): Ashtrata Tamayori, Ashtrama Yoami.** Ashtra-Kern, Hey, Space Trunade!: TCG 08.10.2026.
+Stand: 29.12.2026 (erster Scan). Quelle: Dueling Nexus Deck-Editor (Link privat). Banlist TCG: (L) Limitiert; (OCG) = noch kein TCG-Datum (OCG seit 31.10.2026).
+Import-Datei: `decks/ashtra.ydk`. Im Combo-Simulator (Version 15).
 
-**Main – Monster (27):** Akasuna the Battle Ashtra 3 · Mikumari the Banisher Ashtra 3 · Yoa the Plague Ashtra 3 · Ashtrata Tamayori 3 (OCG) · First Penguin 2 · Fydraulis Harmonia 3 · Mulcharmy Fuwalos 3 · Ash Blossom 3 · Ghost Ogre 3 · Droll 1 (L)
-**Main – Zauber (3):** Ashtrashen - Gate to the Worlds Beyond 2 · Terraforming 1 (L)
-**Main – Fallen (10):** Ashtra's Domain 2 · Ashtra's Howl 1 · Ashtra's Web 1 · Infinite Impermanence 3 · Dominus Impulse 3
-**Extra (15):** Ashtraja Susanoo 2 · Ashtraya Mikumari-no-Mikoto 2 · Ashtrama Yoami 1 (OCG) · Baxia, Brightness of the Yang Zing · Adamancipator Risen - Dragite · Virtual World Kyubi - Shenshen · Stardust Dragon - Victim Sanctuary · Stardust Warrior · Psychic End Punisher · Wind Pegasus @Ignister · Golden Cloud Beast - Malong · Enigmaster Packbit · Super Starslayer TY-PHON - Sky Crisis
-**Side (15):** Effect Veiler 3 · Typhoon 3 · Hey, Space Trunade! 2 · Pot of Sloth 2 · Pot of Prosperity 1 (L) · Ashtrashen 1 · Kuzuha the Hex Ashtra 1 · Ashtrama Yoami 1 (OCG) · S:P Little Knight 1
+## Main Deck (40)
 
+**Ashtra-Monster (12)**
+- 3× Akasuna the Battle Ashtra
+- 3× Mikumari the Banisher Ashtra
+- 3× Yoa the Plague Ashtra
+- 3× Ashtrata Tamayori (OCG)
+
+**Weitere Monster (5)**
+- 3× Fydraulis Harmonia
+- 2× First Penguin
+
+**Handtraps (10)**
+- 3× Ash Blossom & Joyous Spring
+- 3× Ghost Ogre & Snow Rabbit
+- 3× Mulcharmy Fuwalos
+- 1× Droll & Lock Bird (L)
+
+**Zauber (3)**
+- 2× Ashtrashen - Gate to the Worlds Beyond
+- 1× Terraforming (L)
+
+**Fallen (10)**
+- 2× Ashtra's Domain
+- 1× Ashtra's Howl
+- 1× Ashtra's Web
+- 3× Infinite Impermanence
+- 3× Dominus Impulse
+
+## Extra Deck (15)
+
+**Synchro (14)**
+- 2× Ashtraja Susanoo
+- 2× Ashtraya Mikumari-no-Mikoto
+- 1× Ashtrama Yoami (OCG)
+- 1× Baxia, Brightness of the Yang Zing
+- 1× Adamancipator Risen - Dragite
+- 1× Virtual World Kyubi - Shenshen
+- 1× Stardust Dragon - Victim Sanctuary
+- 1× Stardust Warrior
+- 1× Psychic End Punisher
+- 1× Wind Pegasus @Ignister
+- 1× Golden Cloud Beast - Malong
+- 1× Enigmaster Packbit
+
+**Xyz (1)**
+- 1× Super Starslayer TY-PHON - Sky Crisis
+
+## Side Deck (15)
+
+**Monster (4)**
+- 3× Effect Veiler
+- 1× Kuzuha the Hex Ashtra
+
+**Zauber (6)**
+- 2× Hey, Space Trunade!
+- 2× Pot of Sloth
+- 1× Pot of Prosperity (L)
+- 1× Ashtrashen - Gate to the Worlds Beyond
+
+**Fallen (3)**
+- 3× Typhoon
+
+**Extra-Deck-Karten (2)**
+- 1× Ashtrama Yoami (OCG)
+- 1× S:P Little Knight
+
+## Änderungen
 Änderung ggü. der ersten Liste (aus einem Video): Main −Kuzuha 1, −First Penguin 1, −Prosperity 1, +Tamayori 3; Extra −S:P 1, +Yoami 1. Kuzuha, Prosperity und S:P liegen jetzt im Side.
 
 ## Neue Karten (Texte geprüft 29.12.2026)
@@ -33,7 +95,7 @@ Nur Tamayori als Normalbeschwörung → Mikumari aus dem Deck → Mikumari sucht
 - Fydraulis Harmonia: danach bis zum Ende des eigenen nächsten Zuges keine Effekte von Extra-Deck-Monstern außer Synchro (S:P, TY-PHON).
 
 ## Combo-Simulator (29.12.2026)
-Ashtra ist im Simulator (Version 14). Nur bei diesem Deck gibt es einen Phasen-Knopf: Main Phase 1 → End Phase → Zug des Gegners → End Phase des Gegners. 1×/Zug-Effekte und Sperren setzen sich dabei zurück; im Gegnerzug gibt es nur gesetzte Fallen, Quick-Effekte und Trigger.
+Ashtra ist im Simulator (seit Version 14, aktuelle Liste seit Version 15). Nur bei diesem Deck gibt es einen Phasen-Knopf: Main Phase 1 → End Phase → Zug des Gegners → End Phase des Gegners. 1×/Zug-Effekte und Sperren setzen sich dabei zurück; im Gegnerzug gibt es nur gesetzte Fallen, Quick-Effekte und Trigger.
 - Durchgespielt: Penguin → Mikumari → Yoa → Domain, im Gegnerzug Domain + Mikumari → Ashtraya · Ashtrashen → Akasuna + Kuzuha, Howl + Akasuna → Susanoo samt End Phase · Web, Shenshen, Prosperity, Fydraulis, Packbit, Sperre durch Dominus Impulse aus der Hand.
 - Grenzen: keine Gegnerkarten auf dem Feld (Teileffekte auf Gegnerkarten „Überspringen“); Prosperity zeigt das ganze Deck statt der obersten 3/6 Karten; Kuzuhas Zerstörung, Dragites Aufdecken und Wind Pegasus’ Zerstörung sind ausgeblendet, weil sie nur gegen Gegnerkarten sinnvoll sind; Fydraulis’ und Prosperitys Nachteile stehen nur als Hinweis da.
 
