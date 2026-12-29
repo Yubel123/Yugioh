@@ -6,7 +6,7 @@ An open-source **Yu-Gi-Oh! combo simulator** with a rules engine, plus deck note
 
 ## What works today
 
-- Browser-based combo simulator with **5 complete decks** (Blue-Eyes, Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad; ~180 unique cards)
+- Browser-based combo simulator with **6 complete decks** (Blue-Eyes, Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad, Ashtra; 200 unique cards)
 - Rules engine: once-per-turn limits, summoning locks, tribute weights, Ritual / Fusion / Synchro / Xyz / Link summons, quick effects
 - Play a starting hand step by step, save combos, replay them; illegal lines are flagged
 - Card data built automatically from deck lists via the public [YGOPRODeck API](https://ygoprodeck.com/api-guide/)

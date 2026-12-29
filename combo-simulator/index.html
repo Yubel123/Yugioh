@@ -1,4 +1,5 @@
 <title>Combo-Simulator</title>
+<meta name="claude:search" content="Yu-Gi-Oh! combo simulator for six decks: Blue-Eyes, Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad and Ashtra. Pick a starting hand, play the combo step by step on a dark duel mat with checked card effects, save and replay it. Also known as combo trainer or duel playmat.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -254,13 +255,15 @@ const lv=n=>info(n).level||0,attr=n=>info(n).attribute||'',race=n=>info(n).race|
 const PH='Platzhalter',PH_MAX=5,isPH=n=>n===PH;
 const isMon=n=>!!n&&!isPH(n)&&!isST(n);
 const maxCopies=n=>isPH(n)?PH_MAX:(deckObj().main.find(x=>x[0]===n)||[0,0])[1];
-const isTuner=n=>/Tuner/.test(info(n).type||'');
+const TUNTRAP={"Ashtra's Domain":'WATER',"Ashtra's Howl":'DARK',"Ashtra's Web":'DARK'};
+const isTuner=n=>/Tuner/.test(info(n).type||'')||!!TUNTRAP[n];
+const tunerF=c=>isTuner(c.n)||!!(c.c&&c.c.tn);
 const isNormalMon=n=>isMon(n)&&/Normal/.test(info(n).type||'');
 const isEffMon=n=>isMon(n)&&!isNormalMon(n);
 const isXyz=n=>frame(n)==='xyz';
 /* Traps that summon themselves as Normal Monsters (level from their text) */
-const TRAPMON={'The Phantom Knights of Umbrage Veil':3,'The Phantom Knights of Shade Brigandine':4};
-const fAttr=n=>TRAPMON[n]?'DARK':attr(n);
+const TRAPMON={'The Phantom Knights of Umbrage Veil':3,'The Phantom Knights of Shade Brigandine':4,"Ashtra's Domain":1,"Ashtra's Howl":1,"Ashtra's Web":1};
+const fAttr=n=>TUNTRAP[n]||(TRAPMON[n]?'DARK':attr(n));
 /* level/rank of a card object on the field, including changes made by effects */
 const lvF=c=>c.lv||TRAPMON[c.n]||(isXyz(c.n)||isLink(c.n)?0:lv(c.n));
 const rankF=c=>isXyz(c.n)?(c.rk||lv(c.n)):0;
@@ -277,6 +280,9 @@ const SH=n=>nm(n,'shaddoll'),INF=n=>nm(n,'Infernoid'),DRACO=n=>nm(n,'Dracotail')
 const VOIDST=n=>isST(n)&&n.startsWith('Void ');
 const SLIFER='Slifer the Sky Dragon',LADR_N='Light and Darkness Ritual';
 const LADR=n=>n!==LADR_N&&ment(n,LADR_N);
+const ASH=n=>n.includes('Ashtra'),ASHT=n=>isTrapC(n)&&ASH(n);
+const fdCount=z=>SLOTS.filter(s=>z[s]&&z[s].fd).length;
+const ashKinds=z=>new Set(z.deck.filter(c=>ASH(c.n)&&!isField(c.n)).map(c=>c.n)).size;
 const isDM=n=>n==='Dark Magician'||n==='Dark Magician of Destruction';
 const RIT_SPELL=n=>isSpell(n)&&race(n)==='Ritual';
 const KMF=n=>n==='Dark Magician'||(isMon(n)&&info(n).atk===300&&info(n).def===200);
@@ -302,6 +308,10 @@ const DISCARD1=P('1 Karte abwerfen',['hand'],null,'gy',{act:'Abwerfen'});
 const SH_ST_GY=[{l:'„Shaddoll“-Zauber/Falle aus dem Friedhof auf die Hand',trig:{gy:'any'},ops:[P('„Shaddoll“-Zauber/Falle in deinem Friedhof',['gy'],n=>isST(n)&&SH(n),'hand')]}];
 const INF_PROC=(k,from)=>({l:`Spezialbeschwören (${k} „Infernoid“ verbannen)`,at:from,proc:true,cond:'nur wenn die Stufen deiner Effektmonster zusammen 8 oder weniger sind',cost:[P(`${k} „Infernoid“-Monster aus Hand oder Friedhof verbannen`,['hand','gy'],(n,z,ctx,c,src)=>isMon(n)&&INF(n),'ban',{n:k,notSelf:true})],ops:[SELF('ss')]});
 const INF_TRIB={l:'1 Monster tributen: 1 Karte im gegnerischen Friedhof verbannen',at:['field'],opt:'s',cost:[P('1 Monster tributen',['field'],isMon,'gy',{act:'Tribut'})],ops:[]};
+const ASH_PROC={l:'Spezialbeschwören (1 verdeckte Karte zurücknehmen)',at:['hand'],proc:true,opt:1,cond:'verdeckte Karte, die du kontrollierst, zeigen und auf die Hand/ins Extra Deck',cost:[P('1 verdeckte Karte, die du kontrollierst',['field','stz'],(n,z,ctx,c)=>!!c.fd,'hand')],ops:[SELF('ss')]};
+const ASH_TUN=t=>({l:`Als Tuner Stufe 1 beschwören (${t}), dann Synchrobeschwörung`,at:['act'],opt:'card',when:['opp','oppEnd'],ops:[SELF('ss'),{synchro:1}]});
+const LVL_OPEN=(n,z,ctx,c)=>!c.fd&&!isXyz(n)&&!isLink(n)&&lvF(c)>0;
+const PENG=(n,x)=>isMon(n)&&attr(n)==='WATER'&&race(n)===race(x)&&lv(n)===lv(x)-1;
 const EFFECTS={
  'Blue-Eyes White Dragon, the White Phantom Beast':[
   {l:'Zeigen: sich selbst spezialbeschwören',at:['hand'],trig:{added:true},opt:1,cond:'wenn aus dem Deck auf die Hand genommen oder ein eigenes Monster durch Kampf zerstört wurde',ops:[SELF('ss')]},
@@ -362,7 +372,7 @@ const EFFECTS={
   {l:'Bis zu 3 BEWD zeigen: gleich viele gegnerische Karten zerstören',at:['act'],opt:1,ops:[P('BEWD zeigen (Hand, Feld, Friedhof)',['hand','field','gy'],isBEWD,'reveal',{n:[1,3]})]},
   {l:'Verbannen: Ritualbeschwörung (BEWD als Tribut)',at:['gy'],opt:1,cost:[SELF('ban')],ops:[{ritual:{trib:isBEWD,from:['hand','field']}}]}],
  'Dominus Purge':[{l:'Suchen negieren',at:['act'],handAct:true,opt:'card',cond:'aus der Hand nur, wenn der Gegner eine Karte kontrolliert; danach dauerhaft keine DARK/WATER/FIRE-Monstereffekte',ops:[]}],
- 'Infinite Impermanence':[{l:'Effekte eines gegnerischen Monsters negieren',at:['act'],handAct:true,cond:'aus der Hand nur, wenn du keine Karten kontrollierst',ops:[]}],
+ 'Infinite Impermanence':[{l:'Effekte eines gegnerischen Monsters negieren',at:['act'],handAct:true,handReq:noCards,cond:'aus der Hand nur, wenn du keine Karten kontrollierst',ops:[]}],
  'Spirit with Eyes of Blue':[
   {l:'„Mausoleum of White“ auf die Hand oder in den Friedhof',trig:{sum:['Link']},opt:1,ops:[{choose:[{l:'Auf die Hand',ops:[P('„Mausoleum of White“',['deck'],n=>n==='Mausoleum of White','hand')]},{l:'In den Friedhof',ops:[P('„Mausoleum of White“',['deck'],n=>n==='Mausoleum of White','gy')]}]}]},
   {l:'Tributen: „Blue-Eyes“ aus Hand oder Friedhof spezialbeschwören',at:['field'],opt:1,cost:[SELF('gy',{act:'Tribut'})],ops:[P('„Blue-Eyes“-Monster',['hand','gy'],n=>isMon(n)&&BE(n),'ss',{neg:c=>c.zone==='gy'&&isEffMon(c.n),note:'Ein Effektmonster aus dem Friedhof hat negierte Effekte.'})]}],
@@ -666,11 +676,82 @@ const EFFECTS={
   {l:'Hand zeigen (mit Rolad-Karte): 3 ziehen, 2 abwerfen',trig:{sum:['Normal','Special']},opt:1,note:'Danach diesen Zug nur noch 1 Spezialbeschwörung aus dem Extra Deck.',ops:[P('Karte auf der Hand, die „Light and Darkness Ritual“ nennt',['hand'],LADR,'reveal'),{draw:3},P('2 Karten abwerfen',['hand'],null,'gy',{n:2,act:'Abwerfen'})]},
   {l:'Sich tributen: Rolad-Ritualmonster von der Hand beschwören',at:['field'],opt:1,cost:[SELF('gy',{act:'Tribut'})],ops:[P('Ritualmonster, das „Light and Darkness Ritual“ nennt',['hand'],n=>isRitual(n)&&LADR(n),'ss')]}],
  'Spell Shattering Sword':[{l:'Offene Zauber des Gegners zerstören / Monster ATK 0 und negieren',at:['act'],opt:'card',note:'Zweiter Effekt braucht „Light and Darkness Ritual“ auf der Hand oder im Friedhof.',ops:[]}],
+ /* ---------- Firewall Dragon (Slifer, Text geprüft 29.12.2026) ---------- */
+ 'Firewall Dragon':[{l:'Quick: Monster von Feld/Friedhof auf die Hand (bis zur Zahl der wechselseitig verlinkten Monster)',at:['field'],opt:1,req:z=>coLinked(z,'Firewall Dragon')>0,cond:'braucht mindestens 1 wechselseitig verlinktes Monster; nur einmal, solange er offen liegt',ops:[P('Monster auf dem Feld oder im Friedhof',['field','gy'],isMon,'hand',{n:(ctx,z)=>[1,coLinked(z,'Firewall Dragon')],opp:true})]}],
+
+ /* ---------- Ashtra (Texte geprüft 29.12.2026) ----------
+    when: phases in which the effect can be used (mp1/end = own turn, opp/oppEnd = opponent's turn); without it: own Main Phase 1, Traps also in the opponent's turn */
+ 'Akasuna the Battle Ashtra':[ASH_PROC,
+  {l:'Quick (Main Phase): 1 Falle in den Friedhof, alle offenen Monster des Gegners verdecken',at:['field'],opt:1,when:['opp'],cond:'braucht ein offenes Monster des Gegners',cost:[P('1 Falle von der Hand oder verdeckt vom Feld',['hand','stz'],(n,z,ctx,c)=>isTrapC(n)&&(c.fd||z.hand.includes(c)),'gy',{act:'Senden'})],ops:[]},
+  {l:'End Phase: 1 „Ashtra“-Falle aus dem Deck setzen',at:['field'],opt:1,when:['end'],ops:[P('„Ashtra“-Falle',['deck'],ASHT,'set')]}],
+ 'Mikumari the Banisher Ashtra':[ASH_PROC,
+  {l:'„Ashtra“-Monster suchen (kein Wyrm)',at:['field'],opt:1,ops:[P('„Ashtra“-Monster, kein Wyrm',['deck'],n=>isMon(n)&&ASH(n)&&race(n)!=='Wyrm','hand')]},
+  {l:'Als Synchromaterial für ein „Ashtra“-Monster: 1 normale Falle aus dem Friedhof setzen',trig:{synMat:ASH},opt:1,ops:[P('Normale Falle in deinem Friedhof',['gy'],n=>isTrapC(n)&&race(n)==='Normal','set')]}],
+ 'Yoa the Plague Ashtra':[ASH_PROC,
+  {l:'„Ashtra“-Zauber/Falle aus dem Deck setzen',at:['field'],opt:1,ops:[P('„Ashtra“-Zauber/Falle',['deck'],n=>isST(n)&&ASH(n),'set')]},
+  {l:'Quick (Zug des Gegners): Stufe eines offenen Monsters um 1 ändern',at:['field'],opt:1,when:['opp','oppEnd'],ops:[{choose:[{l:'Stufe +1',ops:[P('Offenes Monster mit Stufe',['field'],LVL_OPEN,'lvup',{d:1})]},{l:'Stufe −1',ops:[P('Offenes Monster mit Stufe',['field'],(n,z,ctx,c)=>LVL_OPEN(n,z,ctx,c)&&lvF(c)>1,'lvup',{d:-1})]}]}]}],
+ 'Kuzuha the Hex Ashtra':[ASH_PROC,
+  {l:'Je 2 verdeckte Karten auf dem Feld: 1 Karte zerstören',at:['field'],opt:1,ops:[]},
+  {l:'End Phase: 1 „Ashtra“-Falle aus dem Friedhof setzen',at:['field'],opt:1,when:['end'],ops:[P('„Ashtra“-Falle in deinem Friedhof',['gy'],ASHT,'set')]}],
+ 'First Penguin':[
+  {l:'Spezialbeschwören (du kontrollierst keine offenen Monster)',at:['hand'],proc:true,req:z=>!MON.some(s=>z[s]&&!z[s].fd),cond:'gilt dann als Tuner',ops:[SELF('ss',{tn:1})]},
+  {l:'1 abwerfen, WATER-Synchro zeigen: WATER-Monster gleichen Typs, 1 Stufe niedriger, suchen',at:['field'],opt:1,note:'Diesen Zug aus dem Extra Deck nur noch WATER-Monster.',cost:[DISCARD1,P('WATER-Synchro-Monster im Extra Deck zeigen',['extra'],(n,z)=>isSynchro(n)&&z.deck.some(c=>PENG(c.n,n)),'reveal')],ops:[P('WATER-Monster, gleicher Typ, 1 Stufe niedriger',['deck'],(n,z,ctx)=>PENG(n,ctx.picks.at(-1)),'hand'),MAYBE('First Penguin in die verdeckte Verteidigungsposition drehen?',[{flipSelf:1}])]}],
+ 'Fydraulis Harmonia':[{l:'Mit bis zu 5 Synchros aus dem Extra Deck zeigen: ab 2 beschwören, ab 4 ein Synchro in den Friedhof, bei 6 ein Gegnermonster zerstören',at:['hand'],opt:1,when:['opp'],cond:'wenn der Gegner einen Monstereffekt aktiviert',note:'Bis zum Ende deines nächsten Zuges keine Effekte von Monstern aus dem Extra Deck, außer Synchro.',cost:[P('Synchro-Monster im Extra Deck zeigen (Fydraulis zählt mit)',['extra'],isSynchro,'reveal',{n:[1,5]})],ops:[{act:ctx=>{ctx.shown=[...ctx.picks]}},SELF('ss'),{if:ctx=>ctx.shown.length>=3,...P('1 gezeigtes Synchro-Monster in den Friedhof',['extra'],(n,z,ctx)=>(ctx.shown||[]).includes(n),'gy')}]}],
+ 'Ashtrashen - Gate to the Worlds Beyond':[
+  {l:'Aktivieren (Feldzauber)',at:['act'],ops:[]},
+  {l:'Verdeckte Karten opfern: gleich viele verschiedene „Ashtra“-Karten suchen',at:['field'],opt:1,ops:[P('Deine verdeckten Karten als Ziel',['field','stz'],(n,z,ctx,c)=>!!c.fd,'target',{n:(ctx,z)=>[1,Math.max(1,Math.min(fdCount(z),ashKinds(z)))]}),{act:ctx=>{ctx.need=(ctx.tgts||[]).length}},{if:ctx=>ctx.need>0,...P('„Ashtra“-Karten (kein Feldzauber, verschiedene Namen)',['deck'],n=>ASH(n)&&!isField(n),'hand',{n:ctx=>ctx.need,distinct:'name'})},{tgtsTo:'gy'}]},
+  {l:'Eine Karte wurde gesetzt: 1 Karte auf dem Feld auf die Hand',trig:{other:{ev:'set',f:()=>true},in:['fz']},opt:1,when:['end','opp','oppEnd'],req:z=>MON.some(s=>z[s]&&!z[s].fd&&ASH(z[s].n)&&isMon(z[s].n))&&fdCount(z)>0,note:'Karte des Gegners als Ziel: im nächsten Schritt „Überspringen“.',ops:[P('1 eigene Karte auf dem Feld (Gegnerkarte: überspringen)',['field','stz'],null,'hand',{opt:true})]}],
+ 'Terraforming':[{l:'Feldzauber suchen',at:['act'],ops:[P('Feldzauber',['deck'],isField,'hand')]}],
+ 'Pot of Prosperity':[{l:'3 oder 6 Karten aus dem Extra Deck verdeckt verbannen, so viele Karten aufdecken, 1 auf die Hand',at:['act'],opt:'card',note:'Danach diesen Zug keine Karten durch Effekte ziehen.',cost:[P('3 oder 6 Karten aus dem Extra Deck',['extra'],null,'ban',{n:[3,6],act:'Verdeckt verbannen',validate:s=>s.length===3||s.length===6?'':'genau 3 oder genau 6 Karten'})],ops:[P('Welche der aufgedeckten Karten nimmst du?',['deck'],null,'hand',{act:'Auf die Hand',note:'Im echten Spiel nur aus den obersten 3 bzw. 6 Karten.'})]}],
+ "Ashtra's Domain":[ASH_TUN('Aqua/WATER'),
+  {l:'Zauber/Falle des Gegners negieren',at:['act'],opt:'card',when:['opp','oppEnd'],cond:'nur wenn der Gegner keine verdeckten Karten kontrolliert',ops:[]}],
+ "Ashtra's Howl":[ASH_TUN('Hexer/DARK'),
+  {l:'1 Monster des Gegners zerstören',at:['act'],opt:'card',when:['opp','oppEnd'],req:z=>MON.some(s=>z[s]&&!z[s].fd&&isMon(z[s].n)&&ASH(z[s].n))||z.gy.some(c=>isMon(c.n)&&ASH(c.n)),cond:'braucht ein „Ashtra“-Monster auf deinem Feld oder im Friedhof',ops:[]}],
+ "Ashtra's Web":[ASH_TUN('Insekt/DARK'),
+  {l:'„Ashtra“-Monster aus dem Friedhof beschwören',at:['act'],opt:'card',when:['opp','oppEnd'],req:z=>z.gy.some(c=>isMon(c.n)&&ASH(c.n)),ops:[P('„Ashtra“-Monster in deinem Friedhof',['gy'],n=>isMon(n)&&ASH(n),'ss')]}],
+ 'Dominus Impulse':[{l:'Karte oder Effekt mit Spezialbeschwörung negieren',at:['act'],handAct:true,opt:'card',when:['opp','oppEnd'],cond:'mit Falle in deinem Friedhof wird die Karte zerstört; aus der Hand: danach dauerhaft keine LIGHT/EARTH/WIND-Monstereffekte',ops:[]}],
+ 'Ashtraja Susanoo':[
+  {l:'Bei Synchrobeschwörung: Fallen aus dem Friedhof verbannen, so viele Karten vom Feld verbannen',trig:{sum:['Synchro']},opt:1,note:'Karten des Gegners: im zweiten Schritt „Überspringen“.',ops:[P('Beliebig viele Fallen in deinem Friedhof',['gy'],isTrapC,'ban',{n:[1,40]}),P('Eigene Karten vom Feld (Gegnerkarten: überspringen)',['field','stz'],null,'ban',{n:ctx=>[0,ctx.lastN||1],notSelf:true})]},
+  {l:'End Phase: bis zu 2 „Ashtra“-Monster/Fallen aus Friedhof/Verbannung auf die Hand oder setzen',at:['field'],opt:1,when:['end','oppEnd'],note:'Bei 2 Zielen kehrt Susanoo ins Extra Deck zurück.',ops:[P('Bis zu 2 „Ashtra“-Monster und/oder -Fallen',['gy','ban'],(n,z,ctx,c)=>ASH(n)&&!isSpell(n)&&!c.bf,'target',{n:[1,2]}),{tgtsTo:'handset'},{if:ctx=>(ctx.tgts||[]).length===2,...SELF('extra')}]}],
+ 'Ashtraya Mikumari-no-Mikoto':[
+  {l:'Bei Spezialbeschwörung: 1 „Ashtra“-Karte aus dem Deck und 1 Karte vom Feld in den Friedhof',trig:{sum:['Special']},opt:1,note:'Der Feldteil ist Pflicht: Karte des Gegners = „Überspringen“, sonst eine eigene Karte wählen.',ops:[P('„Ashtra“-Karte aus dem Deck',['deck'],ASH,'gy'),P('Eigene Karte auf dem Feld (Gegnerkarte: überspringen)',['field','stz'],null,'gy',{opt:true})]},
+  {l:'Gegner aktiviert Monstereffekt: „Ashtra“-Falle aus Friedhof/Verbannung setzen',at:['field'],when:['opp','oppEnd'],cond:'bei 3+ verdeckten Karten auf dem Feld jede Falle im Friedhof',ops:[P('Falle',['gy','ban'],(n,z,ctx,c)=>!c.bf&&(ASHT(n)||(isTrapC(n)&&fdCount(z)>=3&&z.gy.includes(c))),'set')]}],
+ 'Baxia, Brightness of the Yang Zing':[
+  {l:'Bei Synchrobeschwörung: Karten auf dem Feld ins Deck mischen',trig:{sum:['Synchro']},note:'Höchstens so viele wie verschiedene Eigenschaften der Wyrm-Materialien (in diesem Deck 1).',ops:[P('Eigene Karte auf dem Feld (Gegnerkarte: überspringen)',['field','stz'],null,'deck',{opt:true})]},
+  {l:'1 eigene Karte zerstören: Monster Stufe 4 oder niedriger aus dem Friedhof',at:['field'],opt:'s',ops:[P('1 Karte, die du kontrollierst',['field','stz'],null,'destroy'),P('Monster Stufe 4 oder niedriger im Friedhof',['gy'],n=>isMon(n)&&!isXyz(n)&&!isLink(n)&&lv(n)<=4,'ss')]}],
+ 'Adamancipator Risen - Dragite':[
+  {l:'Oberste 5 Karten aufdecken: Gegnerkarten auf die Hand (je Fels-Monster)',at:['field'],opt:1,ops:[]},
+  {l:'Quick: Zauber/Falle des Gegners annullieren und zerstören',at:['field'],opt:1,when:['opp','oppEnd'],req:z=>z.gy.some(c=>isMon(c.n)&&attr(c.n)==='WATER'),cond:'braucht ein WATER-Monster in deinem Friedhof',ops:[]}],
+ 'Stardust Dragon - Victim Sanctuary':[
+  {l:'Quick: sich tributen, Antwort des Gegners auf deine Aktivierung annullieren',at:['field'],opt:1,when:['opp','oppEnd'],cost:[SELF('gy',{act:'Tribut'})],ops:[]},
+  {l:'Verbannen: „Stardust“-Synchro aus dem Extra Deck beschwören',at:['gy'],opt:1,when:['mp1','end','opp','oppEnd'],req:()=>turnSteps().some(x=>x.act==='Tribut'&&isMon(x.card)),cond:'nur in einem Zug, in dem ein Monster von dir getributet wurde',cost:[SELF('ban')],ops:[P('„Stardust“-Synchro-Monster',['extra'],n=>isSynchro(n)&&n.includes('Stardust'),'ss')]}],
+ 'Stardust Warrior':[
+  {l:'Quick: sich tributen, Spezialbeschwörung des Gegners annullieren',at:['field'],when:['opp','oppEnd'],cost:[SELF('gy',{act:'Tribut'})],ops:[]},
+  {l:'End Phase: sich aus dem Friedhof beschwören',at:['gy'],opt:1,when:['oppEnd'],req:()=>turnSteps().some(x=>x.eff==='Stardust Warrior#0'),cond:'nur wenn sein Annullier-Effekt diesen Zug aktiviert wurde',ops:[SELF('ss')]}],
+ 'Wind Pegasus @Ignister':[
+  {l:'Zauber/Fallen des Gegners zerstören (je „@Ignister“-Monster)',at:['field'],opt:1,ops:[]},
+  {l:'Andere eigene Karte vom Gegner zerstört: verbannen, 1 Gegnerkarte ins Deck mischen',at:['field','gy'],opt:1,when:['opp','oppEnd'],cost:[SELF('ban')],ops:[]}],
+ 'Golden Cloud Beast - Malong':[
+  {l:'Bei Spezialbeschwörung: eigene Stufe um 1 ändern',trig:{sum:['Special']},ops:[{choose:[{l:'Stufe +1',ops:[{lvup:'self',d:1}]},{l:'Stufe −1',ops:[{lvup:'self',d:-1}]}]}]},
+  {l:'Im Friedhof: 1 offene Karte des Gegners auf die Hand',trig:{gy:'any'},opt:1,when:['opp','oppEnd'],ops:[]}],
+ 'Enigmaster Packbit':[
+  {l:'1 abwerfen: Monster aus dem Friedhof (oder des Gegners) als Dauerfalle in die Zauber-/Fallenzone',trig:[{sum:['Synchro']},{gy:'any'}],opt:1,ops:[P('Monster in deinem Friedhof',['gy'],isMon,'target'),DISCARD1,{tgtsTo:'stz'}]},
+  {l:'Offene Monsterkarte aus deiner Zauber-/Fallenzone beschwören',at:['stz'],opt:1,when:['mp1','opp','oppEnd'],ops:[P('Offene Monsterkarte in deiner Zauber-/Fallenzone',['stz'],(n,z,ctx,c)=>isMon(n)&&!c.fd,'ss')]}],
+ 'Super Starslayer TY-PHON - Sky Crisis':[{l:'1 Material abhängen: 1 Monster auf dem Feld auf die Hand',at:['field'],opt:'s',cost:[{detach:1}],ops:[P('Monster auf dem Feld',['field'],null,'hand')]}],
 };
 
-/* the simulator covers your own Main Phase 1 going first: no opponent cards, so effects that need the opponent or another phase are left out */
-const NOT_MP1=new Set(["Harpie's Feather Duster#0","Pot of Sloth#0","Phantom Knights' Fog Blade#0","S:P Little Knight#1","The Phantom Knights of Malevolent Scythe#2","The Phantom Knights of Break Sword#0","Dark Rebellion Xyz Dragon, Four Heavenly Dragons#0","Dark Rebellion Xyz Dragon, Four Heavenly Dragons#1","Blue-Eyes White Dragon, the White Phantom Beast#1", "Blue-Eyes White Dragon, the White Phantom Beast#2", "Ash Blossom & Joyous Spring#0", "Effect Veiler#0", "Ghost Ogre & Snow Rabbit#0", "Droll & Lock Bird#0", "Mulcharmy Fuwalos#0", "Nibiru, the Primal Being#0", "Dominus Purge#0", "Infinite Impermanence#0", "Lightning Storm#0", "Destined Rivals#0", "Forbidden Droplet#0", "Primite Dragon Ether Beryl#2", "Synchro Rumble#1", "Primite Drillbeam#0", "Majesty of the White Dragons#0", "Hieratic Seal of the Heavenly Spheres#0", "Blue-Eyes Ultimate Spirit Dragon#0", "Cosmic Blazar Dragon#0", "Stardust Sifr Divine Dragon#0", "Blue-Eyes Spirit Dragon#0", "Dragon Master Magia#0", "Dragon Master Magia#1", "Black Rose Moonlight Dragon#0", "Lightstorm Dragon#0", "Crimson Dragon Quetzalcoatl#1", "Psychic End Punisher#0", "Shaddoll Dragon#0", "Mathematician#1", "El Shaddoll Apkallone#0", "El Shaddoll Shekhinaga#0", "El Shaddoll Grysta#0", "Dracotail Arthalion#0", "Mixousia the Confounder#1", "Favorite HERO Flame Wingman#0", "Hyperinvoked Aeon#0", "Granguignol the Dusk Dragon#1", "Blazing Cartesia, the Virtuous#2", "The Great Gallant Bandit#1", "Infernoid Onuncu#2", "Infernoid Devyaty#2", "Infernoid Patrulea#1", "Infernoid Harmadik#1", "Infernoid Antra#1", "Infernoid Pirmais#1", "Tearlaments Havnis#0", "Infernoid Flood#0", "Infernoid Flood#1", "Dracotail Flame#0", "Infernoid Attondel#1", "Infernoid Seitsemas#1", "Infernoid Sjette#1", "Infernoid Piaty#1", "Infernoid Patrulea#2", "Infernoid Harmadik#2", "Infernoid Antra#2", "Infernoid Pirmais#2", "Kuriboh - Multiply!#0", "Kuriboh - Multiply!#1", "Mind Shuffle#2", "Dark Paladin - Wave-Motion#0", "Underworld Goddess of the Closed World#1", "I:P Masquerena#0", "Dyna Mondo#1", "Guardian Slime#0", "W:P Fancy Ball#0", "W:P Fancy Ball#1"]);
+/* by default the simulator covers your own Main Phase 1 going first: no opponent cards, so effects that need the opponent or another phase are left out */
+const NOT_MP1=new Set(["Harpie's Feather Duster#0","Pot of Sloth#0","Phantom Knights' Fog Blade#0","S:P Little Knight#1","The Phantom Knights of Malevolent Scythe#2","The Phantom Knights of Break Sword#0","Dark Rebellion Xyz Dragon, Four Heavenly Dragons#0","Dark Rebellion Xyz Dragon, Four Heavenly Dragons#1","Blue-Eyes White Dragon, the White Phantom Beast#1", "Blue-Eyes White Dragon, the White Phantom Beast#2", "Ash Blossom & Joyous Spring#0", "Effect Veiler#0", "Ghost Ogre & Snow Rabbit#0", "Droll & Lock Bird#0", "Mulcharmy Fuwalos#0", "Nibiru, the Primal Being#0", "Dominus Purge#0", "Infinite Impermanence#0", "Lightning Storm#0", "Destined Rivals#0", "Forbidden Droplet#0", "Primite Dragon Ether Beryl#2", "Synchro Rumble#1", "Primite Drillbeam#0", "Majesty of the White Dragons#0", "Hieratic Seal of the Heavenly Spheres#0", "Blue-Eyes Ultimate Spirit Dragon#0", "Cosmic Blazar Dragon#0", "Stardust Sifr Divine Dragon#0", "Blue-Eyes Spirit Dragon#0", "Dragon Master Magia#0", "Dragon Master Magia#1", "Black Rose Moonlight Dragon#0", "Lightstorm Dragon#0", "Crimson Dragon Quetzalcoatl#1", "Psychic End Punisher#0", "Shaddoll Dragon#0", "Mathematician#1", "El Shaddoll Apkallone#0", "El Shaddoll Shekhinaga#0", "El Shaddoll Grysta#0", "Dracotail Arthalion#0", "Mixousia the Confounder#1", "Favorite HERO Flame Wingman#0", "Hyperinvoked Aeon#0", "Granguignol the Dusk Dragon#1", "Blazing Cartesia, the Virtuous#2", "The Great Gallant Bandit#1", "Infernoid Onuncu#2", "Infernoid Devyaty#2", "Infernoid Patrulea#1", "Infernoid Harmadik#1", "Infernoid Antra#1", "Infernoid Pirmais#1", "Tearlaments Havnis#0", "Infernoid Flood#0", "Infernoid Flood#1", "Dracotail Flame#0", "Infernoid Attondel#1", "Infernoid Seitsemas#1", "Infernoid Sjette#1", "Infernoid Piaty#1", "Infernoid Patrulea#2", "Infernoid Harmadik#2", "Infernoid Antra#2", "Infernoid Pirmais#2", "Kuriboh - Multiply!#0", "Kuriboh - Multiply!#1", "Mind Shuffle#2", "Dark Paladin - Wave-Motion#0", "Underworld Goddess of the Closed World#1", "I:P Masquerena#0", "Dyna Mondo#1", "Guardian Slime#0", "W:P Fancy Ball#0", "W:P Fancy Ball#1", "Kuzuha the Hex Ashtra#1", "Adamancipator Risen - Dragite#0", "Wind Pegasus @Ignister#0"]);
 const inMP1=(n,i)=>!NOT_MP1.has(n+'#'+i);
+/* decks whose plan runs in the opponent's turn also get the End Phase and the opponent's turn */
+const OPP_DECKS=new Set(['ashtra']);
+const OPP_OK=new Set(['Ash Blossom & Joyous Spring#0','Ghost Ogre & Snow Rabbit#0','Droll & Lock Bird#0','Mulcharmy Fuwalos#0','Infinite Impermanence#0','S:P Little Knight#1']);
+const phaseOf=z=>z.turn>1?(z.phase==='End Phase'?'oppEnd':'opp'):(z.phase==='End Phase'?'end':'mp1');
+function inPhase(n,i,z){const e=EFFECTS[n][i],p=phaseOf(z);if(e.when)return e.when.includes(p);if(p==='mp1'||e.trig)return inMP1(n,i);
+  return p==='opp'&&(OPP_OK.has(n+'#'+i)||(isTrapC(n)&&!!e.at&&e.at.includes('act')&&inMP1(n,i)))}
+/* Dominus Impulse from the hand: no LIGHT, EARTH and WIND monster effects for the rest of the Duel */
+const impulseOn=()=>{const c=combo();return !!c&&c.steps.slice(0,S.cur).some(x=>x.act==='Aktivieren'&&x.card==='Dominus Impulse'&&x.from==='hand')};
+const impulseBlock=(n,e)=>!e.proc&&isMon(n)&&['LIGHT','EARTH','WIND'].includes(attr(n))&&impulseOn();
 /* read-only access for automated rule checks */
 window.__simCheck=()=>({S,fresh,apply,activeLocks,ssBlock,zonesFor,SUMACTS,MON,SLOTS,ZL,lockTxt});
 
@@ -691,6 +772,7 @@ function pointsFrom(z,slot){
   }
   return out.filter(Boolean);
 }
+function coLinked(z,n){const s=MON.find(x=>z[x]&&!z[x].fd&&z[x].n===n);return s?pointsFrom(z,s).filter(t=>z[t]&&pointsFrom(z,t).includes(s)).length:0}
 function pointed(z,gone=[]){const s=new Set();for(const sl of MON)if(!gone.includes(sl))pointsFrom(z,sl).forEach(x=>s.add(x));return s}
 function zonesFor(z,n,from,gone=[]){
   const free=s=>!z[s]||gone.includes(s);
@@ -717,6 +799,7 @@ const LOCKS={
   'Void Vanishment#1':{ns:1,f:INF,l:'nur „Infernoid“ beschwören'},
   'Primite Lordly Lode#1':{eff:1,l:'keine Effekte spezialbeschworener Monster auf dem Feld'},
   'Seventh Tachyon#0':{ed:1,f:isXyz,l:'Extra Deck: nur Xyz-Monster'},
+  'First Penguin#1':{ed:1,f:n=>attr(n)==='WATER',l:'Extra Deck: nur WATER-Monster'},
   'Celtic Mystic#0':{ed:1,once:1,f:()=>true,l:'nur noch 1 Spezialbeschwörung aus dem Extra Deck'},
 };
 function activeLocks(z,steps,exceptKey){
@@ -801,7 +884,7 @@ function apply(z,st){
     unlink(z,st.from);x.mat=[...(x.mat||[]),c.n,...(c.mat||[])];return '';
   }
   if(st.from===st.to&&SLOTS.includes(st.from)){const c=z[st.from];if(!c||c.n!==st.card)return 'Karte liegt nicht in '+ZL[st.from];
-    if(st.lvl)c.lv=+st.lvl;else if(st.rk)c.rk=+st.rk;else if(st.act==='Umdrehen')c.fd=!c.fd;else c.fd=!!st.fd;return ''}
+    if(st.lvl)c.lv=+st.lvl;else if(st.rk)c.rk=+st.rk;else if(st.act==='Umdrehen')c.fd=!c.fd;else c.fd=!!st.fd;if(c.fd)delete c.tn;return ''}
   const mats=[];
   for(const m of st.mats||[]){const mc=take(z,m.from,m.n);if(!mc)return 'Material '+m.n+' nicht in '+ZL[m.from];unlink(z,m.from);mats.push(mc.n,...(mc.mat||[]))}
   if(!st.to)return has(z,st.from,st.card)?'':'Karte nicht in '+ZL[st.from];
@@ -809,8 +892,8 @@ function apply(z,st){
   const c=take(z,st.from,st.card);if(!c)return 'Karte nicht in '+ZL[st.from];
   c.fd=!!st.fd&&SLOTS.includes(st.to);c.eq=SZ.includes(st.to)&&st.eq?st.eq:'';
   if(SLOTS.includes(st.from))unlink(z,st.from);
-  if(!SLOTS.includes(st.to)){if(c.mat&&c.mat.length)z.gy.push(...c.mat.map(n=>({n})));delete c.mat;delete c.lv;delete c.rk;delete c.bl;delete c.sk;delete c.neg}
-  else if(!SLOTS.includes(st.from)){c.mat=mats;if(st.bl)c.bl=1;if(SUMACTS[st.act])c.sk=SUMACTS[st.act];if(st.neg)c.neg=1}
+  if(!SLOTS.includes(st.to)){if(c.mat&&c.mat.length)z.gy.push(...c.mat.map(n=>({n})));delete c.mat;delete c.lv;delete c.rk;delete c.bl;delete c.sk;delete c.neg;delete c.tn;if(st.act==='Verdeckt verbannen')c.bf=1}
+  else if(!SLOTS.includes(st.from)){c.mat=mats;if(st.bl)c.bl=1;if(SUMACTS[st.act])c.sk=SUMACTS[st.act];if(st.neg)c.neg=1;if(st.tn)c.tn=1}
   if(SLOTS.includes(st.to))z[st.to]=c;else z[st.to].push(c);
   return '';
 }
@@ -820,7 +903,7 @@ function turnSteps(){const c=combo();if(!c)return [];const s=c.steps.slice(0,S.c
   s.forEach((st,k)=>{if(st.act==='Phase'){const p=PHASES.indexOf(st.phase);if(p<ph)start=k+1;ph=p}});return s.slice(start)}
 
 /* ---------- storage ---------- */
-const canon=c=>({deck:c.deck,title:c.title||'',desc:c.desc||'',hand:[...c.hand],steps:c.steps.map(s=>({id:s.id,act:s.act,card:s.card||'',from:s.from||'',to:s.to||'',fd:s.fd?1:0,note:s.note||'',cause:s.cause||'',eff:s.eff||'',lp:s.lp||0,phase:s.phase||'',eq:s.eq||'',mats:(s.mats||[]).map(m=>({n:m.n,from:m.from})),sub:s.sub||'',lvl:s.lvl||0,rk:s.rk||0,bl:s.bl?1:0,neg:s.neg?1:0})),created:c.created||0,updated:c.updated||0});
+const canon=c=>({deck:c.deck,title:c.title||'',desc:c.desc||'',hand:[...c.hand],steps:c.steps.map(s=>({id:s.id,act:s.act,card:s.card||'',from:s.from||'',to:s.to||'',fd:s.fd?1:0,note:s.note||'',cause:s.cause||'',eff:s.eff||'',lp:s.lp||0,phase:s.phase||'',eq:s.eq||'',mats:(s.mats||[]).map(m=>({n:m.n,from:m.from})),sub:s.sub||'',lvl:s.lvl||0,rk:s.rk||0,bl:s.bl?1:0,neg:s.neg?1:0,tn:s.tn?1:0})),created:c.created||0,updated:c.updated||0});
 function setSave(t){$('#saveState').textContent=t}
 function saveLocal(){try{localStorage.setItem('combo-sim-v1',JSON.stringify(combos))}catch{}}
 function loadLocal(){try{combos=JSON.parse(localStorage.getItem('combo-sim-v1')||'{}')||{}}catch{combos={}}}
@@ -901,17 +984,20 @@ function eventOf(st,before){
   if(st.sub==='mat')return st.to==='gy'?{type:'gy',card:st.card,from:'mat',cause:st.cause||''}:null;
   if(st.lvl||st.rk)return null;
   if(SUMACTS[st.act])return st.fd?null:{type:'sum',kind:SUMACTS[st.act],card:st.card,from:st.from,to:st.to,neg:!!st.neg};
+  if(st.act==='Setzen')return {type:'set',card:st.card,to:st.to};
   if(st.act==='Flippbeschwörung'||st.act==='Aufdecken'||(st.act==='Umdrehen'&&before[st.from]&&before[st.from].fd))return isMon(st.card)?{type:'flip',card:st.card,to:st.from}:null;
   const fc=SLOTS.includes(st.from)?before[st.from]:null,des=st.act==='Zerstört';
-  if(st.to==='gy'&&st.from!=='gy')return {type:'gy',card:st.card,from:st.from,cause:st.cause||'',trib:st.act==='Tribut',destroyed:des,sk:fc&&fc.sk};
+  if(st.to==='gy'&&st.from!=='gy')return {type:'gy',card:st.card,from:st.from,cause:st.cause||'',trib:st.act==='Tribut',mfor:st.mfor||'',destroyed:des,sk:fc&&fc.sk};
   if(des&&st.to==='ban')return {type:'ban',card:st.card,from:st.from,cause:st.cause||'',destroyed:true,sk:fc&&fc.sk};
   if(st.to==='ban'&&st.from!=='ban')return {type:'ban',card:st.card,from:st.from,cause:st.cause||''};
   if(st.to==='hand'&&st.from==='deck')return {type:'add',card:st.card};
   return null;
 }
+const SHEN='Virtual World Kyubi - Shenshen';
 async function mv(ctx,st){
   const before=cur(),c=ensure(),step={id:uid(),note:'',fd:0,cause:'',eff:'',...st},src=srcRect(step);
   if(!step.sub&&SLOTS.includes(step.from)&&before[step.from]&&before[step.from].bl&&step.to&&!SLOTS.includes(step.to)&&step.to!=='ban'){step.to='ban';step.note=[step.note,'wird verbannt (verlässt das Feld)'].filter(Boolean).join(' · ')}
+  if(!step.sub&&SLOTS.includes(step.from)&&step.to==='gy'&&step.card!==SHEN&&MON.some(s=>before[s]&&!before[s].fd&&!before[s].neg&&before[s].n===SHEN)){step.to='ban';step.note=[step.note,'verbannt durch '+SHEN].filter(Boolean).join(' · ')}
   if(!step.note&&ctx&&ctx.src&&step.card!==ctx.src)step.note='durch '+ctx.src;
   c.steps.splice(S.cur,0,step);S.cur++;save(c);render();runAnim(step,src);
   const ev=eventOf(step,before);if(ev&&ctx)ctx.events.push(ev);
@@ -932,7 +1018,7 @@ function candsFrom(z,zones,f,ctx,o={}){
   return out;
 }
 const firstFree=(z,pool)=>pool.find(s=>!z[s]);
-function fieldTag(c){if(c.fd)return '';if(isXyz(c.n))return `Rang ${rankF(c)}${c.lv?` (als Stufe ${c.lv})`:''} · ${(c.mat||[]).length} Material`;const l=lvF(c);return l?`Stufe ${l}`:''}
+function fieldTag(c){if(c.fd)return '';if(isXyz(c.n))return `Rang ${rankF(c)}${c.lv?` (als Stufe ${c.lv})`:''} · ${(c.mat||[]).length} Material`;const l=lvF(c);return l?`Stufe ${l}${c.tn||TUNTRAP[c.n]?' · Tuner':''}`:''}
 const lvStep=(c,slot,d)=>isXyz(c.n)?{act:'Rang ändern',card:c.n,from:slot,to:slot,rk:rankF(c)+d}:{act:'Stufe ändern',card:c.n,from:slot,to:slot,lvl:lvF(c)+d};
 async function summon(ctx,n,from,kind,o={}){
   const z=cur(),gone=[from,...(o.mats||[]).map(m=>m.from)].filter(s=>SLOTS.includes(s));
@@ -941,7 +1027,7 @@ async function summon(ctx,n,from,kind,o={}){
   let fd=o.pos==='fd'?1:0;
   if(o.pos==='any'){const r=await choose('Position: '+n,['Offen (Verteidigung)','Verdeckt (Verteidigung)']);if(r===null)return null;fd=r}
   const slot=await placeZone(n,pool,kind);if(!slot)return null;
-  return mv(ctx,{act:kind,card:n,from,to:slot,fd,cause:o.cause||'effect',bl:o.bl?1:0,neg:o.neg?1:0,eff:n===ctx.src&&ctx.procKey?ctx.procKey:'',mats:o.mats});
+  return mv(ctx,{act:kind,card:n,from,to:slot,fd,cause:o.cause||'effect',bl:o.bl?1:0,neg:o.neg?1:0,tn:o.tn?1:0,eff:n===ctx.src&&ctx.procKey?ctx.procKey:'',mats:o.mats});
 }
 function moveAct(to,zone,o){if(o.act)return o.act;return {hand:zone==='deck'?'Suchen':'Zur Hand',gy:zone==='hand'?'Abwerfen':'Senden',ban:'Verbannen',deck:'Zurück ins Deck',extra:'Zurück ins Extra Deck'}[to]}
 async function doPick(ctx,op,cause){
@@ -968,10 +1054,10 @@ async function doPick(ctx,op,cause){
     else if(op.to==='set'||op.to==='stz'){const z2=cur(),slot=isField(c.n)?(!z2.fz?'fz':null):firstFree(z2,SZ);if(!slot){toast('Keine freie Zauber-/Fallenzone');return null}
       await mv(ctx,{...base,act:op.to==='set'?'Setzen':op.equip?'Ausrüsten':'Platzieren',to:slot,fd:op.to==='set'?1:0,eq:op.equip&&MON.includes(ctx.tgt)?ctx.tgt:'',...(op.now?{now:1,note:'diesen Zug aktivierbar'}:{})})}
     else if(op.to==='reveal')await mv(ctx,{...base,act:'Zeigen',to:''});
-    else if(op.to==='target'){ctx.tgt=c.zone;await mv(ctx,{...base,act:'Ziel',to:''})}
+    else if(op.to==='target'){ctx.tgt=c.zone;(ctx.tgts=ctx.tgts||[]).push({n:c.n,zone:c.zone});await mv(ctx,{...base,act:'Ziel',to:''})}
     else if(op.to==='flipUp')await mv(ctx,{...base,act:'Aufdecken',to:c.zone,fd:0});
     else if(op.to==='flipDown')await mv(ctx,{...base,act:'Verdecken',to:c.zone,fd:1});
-    else{const to=op.to==='deck'&&isEx(c.n)?'extra':op.to;await mv(ctx,{...base,act:moveAct(to,c.zone,op),to})}
+    else{const to=['deck','hand'].includes(op.to)&&isEx(c.n)?'extra':op.to;await mv(ctx,{...base,act:moveAct(to,c.zone,op),to})}
   }
   return sel;
 }
@@ -1053,13 +1139,35 @@ async function doRitual(ctx,o){
   for(const c of t)await mv(ctx,c.zone==='gy'?{act:'Verbannen (Ritual)',card:c.n,from:'gy',to:'ban',cause:'effect'}:{act:'Tribut',card:c.n,from:c.zone,to:'gy',cause:'effect'});
   return summon(ctx,R,'hand','Ritualbeschwörung');
 }
+async function doSynchro(ctx){
+  const z=cur(),t=candsFrom(z,['extra'],n=>isSynchro(n)&&!ssBlock(z,n,'extra')&&!extraFeasible(z,n),ctx);
+  if(!t.length){toast('Mit deinen Monstern ist gerade keine Synchrobeschwörung möglich');return}
+  const f=await pickCards({title:'Synchrobeschwörung',label:'Synchro-Monster wählen',src:'Effekt von '+ctx.src,cands:t,min:1,max:1,optional:true});if(!f||!f.length)return;
+  const src=ctx.src;await ruleExtra(ctx,f[0].n,'Synchrobeschwörung');ctx.src=src;
+}
+/* the cards targeted before: send, place as Continuous Trap, or add to the hand / Set */
+async function doTargets(ctx,to){
+  for(const t of ctx.tgts||[]){
+    if(!has(cur(),t.zone,t.n))continue;const z=cur(),b={card:t.n,from:t.zone,cause:'effect'};
+    if(to==='gy'){await mv(ctx,{...b,act:'Senden',to:'gy'});continue}
+    if(to==='stz'){const s=firstFree(z,SZ);if(!s){toast('Keine freie Zauber-/Fallenzone');return}await mv(ctx,{...b,act:'Platzieren',to:s,note:'als Dauerfalle'});continue}
+    if(isEx(t.n)){await mv(ctx,{...b,act:'Zurück ins Extra Deck',to:'extra'});continue}
+    const slot=firstFree(z,isMon(t.n)?MZ:SZ),k=slot?await choose(t.n,['Auf die Hand','Verdeckt setzen']):0;
+    if(k===1)await mv(ctx,{...b,act:'Setzen',to:slot,fd:1});else await mv(ctx,{...b,act:'Zur Hand',to:'hand'});
+  }
+}
 async function runOps(ctx,ops,cause){
   for(const op of ops||[]){
     let r=true;
-    if(op.pick)r=await doPick(ctx,op,cause);
+    if(op.if&&!op.if(ctx))continue;
+    if(typeof op.act==='function')op.act(ctx);
+    else if(op.synchro)await doSynchro(ctx);
+    else if(op.tgtsTo)await doTargets(ctx,op.tgtsTo);
+    else if(op.flipSelf)await mv(ctx,{act:'Verdecken',card:ctx.src,from:ctx.zone,to:ctx.zone,fd:1,cause});
+    else if(op.pick)r=await doPick(ctx,op,cause);
     else if(op.self){
       const to=op.self,z=cur();if(!has(z,ctx.zone,ctx.src)){toast(ctx.src+' ist nicht mehr dort');return null}
-      if(to==='ss'){const s=await summon(ctx,ctx.src,ctx.zone,op.kind||'Spezialbeschwörung',{pos:op.pos,cause,bl:op.bl});r=s;if(s){ctx.zone=s.to;ctx.lastSlot=s.to}}
+      if(to==='ss'){const s=await summon(ctx,ctx.src,ctx.zone,op.kind||'Spezialbeschwörung',{pos:op.pos,cause,bl:op.bl,tn:op.tn});r=s;if(s){ctx.zone=s.to;ctx.lastSlot=s.to}}
       else if(to==='ns'){const slot=await placeZone(ctx.src,MZ.filter(s=>!z[s]),'Tributbeschwörung');r=slot&&await mv(ctx,{act:'Tributbeschwörung',card:ctx.src,from:ctx.zone,to:slot,cause:'rule'});if(r)ctx.zone=slot}
       else if(to==='set'){const slot=firstFree(z,SZ);if(!slot){toast('Keine freie Zauber-/Fallenzone');return null}await mv(ctx,{act:'Setzen',card:ctx.src,from:ctx.zone,to:slot,fd:1,cause});ctx.zone=slot}
       else{await mv(ctx,{act:moveAct(to,ctx.zone,op),card:ctx.src,from:ctx.zone,to,cause:op.cause||cause});ctx.zone=to}
@@ -1118,6 +1226,7 @@ function trigMatch(t,e){
   if(t.flip)return e.type==='flip';
   if(t.destroyed)return e.destroyed&&(t.destroyed===true||e.sk===t.destroyed);
   if(t.trib)return e.type==='gy'&&e.trib;
+  if(t.synMat)return e.type==='gy'&&!!e.mfor&&t.synMat(e.mfor);
   if(t.gy)return e.type==='gy'&&(t.gy==='any'||(t.gy==='effect'&&(e.cause==='effect'||e.cause==='fusionMat'))||(t.gy==='fusionMat'&&e.cause==='fusionMat')||(t.gy==='fromField'&&SLOTS.includes(e.from))||(t.gy==='handField'&&(SLOTS.includes(e.from)||e.from==='hand')));
   if(t.ban)return e.type==='ban';
   if(t.added)return e.type==='add';
@@ -1125,12 +1234,12 @@ function trigMatch(t,e){
 }
 function trigList(e,z){
   const out=[],zoneOf={sum:e.to,flip:e.to,gy:'gy',ban:'ban',add:'hand'}[e.type];
-  if(!e.neg)(EFFECTS[e.card]||[]).forEach((eff,i)=>{if(inMP1(e.card,i)&&[].concat(eff.trig||[]).some(t=>!t.other&&trigMatch(t,e)))out.push({n:e.card,i,zone:zoneOf})});
-  for(const [n,effs] of Object.entries(EFFECTS))effs.forEach((eff,i)=>{if(inMP1(n,i))[].concat(eff.trig||[]).forEach(t=>{
+  if(!e.neg)(EFFECTS[e.card]||[]).forEach((eff,i)=>{if(inPhase(e.card,i,z)&&[].concat(eff.trig||[]).some(t=>!t.other&&trigMatch(t,e)))out.push({n:e.card,i,zone:zoneOf})});
+  for(const [n,effs] of Object.entries(EFFECTS))effs.forEach((eff,i)=>{if(inPhase(n,i,z))[].concat(eff.trig||[]).forEach(t=>{
     if(!t.other)return;const o=t.other;
-    const hit=(o.ev==='ss'&&e.type==='sum'&&e.kind!=='Normal')||(o.ev==='xyz'&&e.type==='sum'&&e.kind==='Xyz')||(o.ev==='gy'&&e.type==='gy')||(o.ev==='ban'&&e.type==='ban')||(o.ev==='banGy'&&e.type==='ban'&&e.from==='gy');
+    const hit=(o.ev==='ss'&&e.type==='sum'&&e.kind!=='Normal')||(o.ev==='xyz'&&e.type==='sum'&&e.kind==='Xyz')||(o.ev==='gy'&&e.type==='gy')||(o.ev==='ban'&&e.type==='ban')||(o.ev==='banGy'&&e.type==='ban'&&e.from==='gy')||(o.ev==='set'&&e.type==='set');
     if(!hit||!o.f(e.card))return;
-    const zn=t.in.includes('field')?MON.find(s=>z[s]&&!z[s].fd&&!z[s].neg&&z[s].n===n&&s!==e.to&&(!o.pointed||pointsFrom(z,s).includes(e.to))):t.in.find(x=>z[x]&&z[x].some(c=>c.n===n));if(zn&&!out.some(x=>x.n===n&&x.i===i))out.push({n,i,zone:zn});
+    const zn=t.in.includes('fz')?(z.fz&&!z.fz.fd&&z.fz.n===n?'fz':undefined):t.in.includes('field')?MON.find(s=>z[s]&&!z[s].fd&&!z[s].neg&&z[s].n===n&&s!==e.to&&(!o.pointed||pointsFrom(z,s).includes(e.to))):t.in.find(x=>z[x]&&z[x].some(c=>c.n===n));if(zn&&!out.some(x=>x.n===n&&x.i===i))out.push({n,i,zone:zn});
   })});
   return out;
 }
@@ -1142,6 +1251,7 @@ async function processTriggers(events,depth=0){
       const o=optState(t.n,t.i);if(o.block){toast(`${t.n}: Effekt ${o.block}`);await sleep(900);continue}
       if(eff.req&&!eff.req(cur()))continue;
       const zc=cur()[t.zone];if(zc&&effLocked(cur(),zc)){toast(`${t.n}: gesperrt (Primite Lordly Lode)`);await sleep(900);continue}
+      if(impulseBlock(t.n,eff)){toast(`${t.n}: gesperrt (Dominus Impulse)`);await sleep(900);continue}
       const pb=preBlock(t.n,t.i);if(pb){toast(`${t.n}: ${pb}`);await sleep(900);continue}
       let yes=true;
       if(!eff.mand)yes=await ask('Effekt aktivieren?',`<div class="tl">${esc(t.n)} · ${esc(evLabel(e))}</div><div class="tx trig">${imgTag(t.n,'big')}<b>${esc(eff.l)}</b>${eff.note?'\n'+esc(eff.note):''}\n\n${esc(desc(t.n))}</div>${o.warn?`<div class="warn">${esc(o.warn)}</div>`:''}`,'Ja, aktivieren','Nein');
@@ -1153,7 +1263,7 @@ async function processTriggers(events,depth=0){
   }
   if(later.length&&depth<12)await processTriggers(later,depth+1);
 }
-const evLabel=e=>({sum:{Normal:'wurde normalbeschworen',Special:'wurde spezialbeschworen',Fusion:'wurde fusionsbeschworen',Synchro:'wurde synchrobeschworen',Link:'wurde linkbeschworen',Ritual:'wurde ritualbeschworen',Xyz:'wurde xyzbeschworen'}[e.kind],flip:'wurde aufgedeckt',gy:e.destroyed?'wurde zerstört':e.cause==='fusionMat'?'als Fusionsmaterial in den Friedhof':'kam in den Friedhof'+(e.cause==='effect'?' (durch Effekt)':e.cause==='cost'?' (als Kosten)':''),ban:'wurde verbannt',add:'aus dem Deck auf die Hand'}[e.type]||'')+(e.card?` (${e.card})`:'');
+const evLabel=e=>({sum:{Normal:'wurde normalbeschworen',Special:'wurde spezialbeschworen',Fusion:'wurde fusionsbeschworen',Synchro:'wurde synchrobeschworen',Link:'wurde linkbeschworen',Ritual:'wurde ritualbeschworen',Xyz:'wurde xyzbeschworen'}[e.kind],flip:'wurde aufgedeckt',gy:e.destroyed?'wurde zerstört':e.cause==='fusionMat'?'als Fusionsmaterial in den Friedhof':'kam in den Friedhof'+(e.cause==='effect'?' (durch Effekt)':e.cause==='cost'?' (als Kosten)':''),ban:'wurde verbannt',add:'aus dem Deck auf die Hand',set:'wurde gesetzt'}[e.type]||'')+(e.card?` (${e.card})`:'');
 async function run(fn){
   if(busy)return;busy=true;stopPlay();
   try{const ctx={src:'',zone:'',picks:[],types:[],events:[]};const ev=await fn(ctx);await processTriggers(Array.isArray(ev)?ev:ctx.events)}
@@ -1183,8 +1293,16 @@ async function ruleTribute(ctx,n,k){
 }
 async function ruleSetST(ctx,n){const z=cur(),slot=isField(n)?(!z.fz?'fz':null):firstFree(z,SZ);if(!slot){toast('Keine freie Zone');return}await mv(ctx,{act:'Setzen',card:n,from:'hand',to:slot,fd:1,cause:'rule'})}
 async function ruleFlip(ctx,n,zone){await mv(ctx,{act:'Flippbeschwörung',card:n,from:zone,to:zone,fd:0,cause:'rule'})}
-function vSynchro(F,s){const sum=s.reduce((a,c)=>a+lvF(c.c||{n:c.n}),0),t=s.filter(c=>isTuner(c.n)).length,m=matLine(F).match(/(\d+)\+? Tuners?/),need=m?+m[1]:1,e=[];
-  if(sum!==lv(F))e.push(`Stufensumme ${sum}, benötigt ${lv(F)}`);if(t<need)e.push(`mindestens ${need} Tuner`);if(s.length-t<1)e.push('mindestens 1 Nicht-Tuner');return e.join(' · ')}
+function vSynchro(F,s){const sum=s.reduce((a,c)=>a+lvF(c.c||{n:c.n}),0),T=s.filter(tunerF),N=s.filter(c=>!tunerF(c)),line=matLine(F),e=[];
+  const mt=line.match(/(\d+)(\+| or more)? Tuners?/)||[0,1],mn=line.match(/(\d+)(\+| or more)? non-Tuners?/)||[0,1,'+'];
+  if(sum!==lv(F))e.push(`Stufensumme ${sum}, benötigt ${lv(F)}`);
+  if(mt[2]?T.length<+mt[1]:T.length!==+mt[1])e.push(`${mt[2]?'mindestens':'genau'} ${mt[1]} Tuner`);
+  if(mn[2]?N.length<+mn[1]:N.length!==+mn[1])e.push(`${mn[2]?'mindestens':'genau'} ${mn[1]} Nicht-Tuner`);
+  if(/\d(\+| or more)? Tuner Synchro/.test(line)&&T.some(c=>!isSynchro(c.n)))e.push('Tuner muss ein Synchro-Monster sein');
+  if(/non-Tuner Synchro/.test(line)&&N.some(c=>!isSynchro(c.n)))e.push('Nicht-Tuner müssen Synchro-Monster sein');
+  const ty=line.match(/non-Tuner (\w+)-Type/);if(ty&&N.some(c=>race(c.n)!==ty[1]))e.push(`Nicht-Tuner nur ${ty[1]}`);
+  const ar=line.match(/non-Tuner "([^"]+)"/);if(ar&&N.some(c=>!(ar[1]==='Blue-Eyes'?BE(c.n):nm(c.n,ar[1]))))e.push(`Nicht-Tuner nur „${ar[1]}“`);
+  return e.join(' · ')}
 function vLink(F,s){const R=info(F).linkval||1,mn=s.length,mx=s.reduce((a,c)=>a+(isLink(c.n)?info(c.n).linkval||1:1),0),line=matLine(F),m=line.match(/^(\d+)(\+?)/),e=[];
   if(R<mn||R>mx)e.push(`Link-Bewertung ${R} passt nicht zu ${s.length} Material`);if(m&&s.length<+m[1])e.push(`mindestens ${m[1]} Material`);
   const inc=line.match(/including an? "([^"]+)"/);if(inc&&!s.some(c=>nm(c.n,inc[1])))e.push(`muss „${inc[1]}“ enthalten`);
@@ -1197,34 +1315,35 @@ async function ruleExtra(ctx,n,kind){
   ctx.src=n;const isS=kind==='Synchrobeschwörung';
   const zoneErr=s=>zonesFor(cur(),n,'extra',s.map(c=>c.zone)).length?'':'mit diesem Material bleibt keine erlaubte Zone (Link-Pfeile / Extra-Monsterzone)';
   const m=await pickCards({title:kind,label:`${n}: ${matLine(n)}`,cands:candsFrom(cur(),['field'],(x,z,c2,c)=>!c.fd,ctx),min:1,max:6,src:n,validate:s=>(isS?vSynchro(n,s):vLink(n,s))||zoneErr(s)});
-  if(!m)return;for(const c of m)await mv(ctx,{act:isS?'Synchromaterial':'Linkmaterial',card:c.n,from:c.zone,to:'gy',cause:'material'});
+  if(!m)return;for(const c of m)await mv(ctx,{act:isS?'Synchromaterial':'Linkmaterial',card:c.n,from:c.zone,to:'gy',cause:'material',mfor:isS?n:''});
   await summon(ctx,n,'extra',kind,{cause:'rule'});
 }
 
 /* ---------- menu per card ---------- */
 function menuFor(n,zone,c,zz){
   const z=zz||cur(),items=[],loc=SLOTS.includes(zone)?'field':zone,add=(label,fn,o={})=>items.push({label,fn,...o});
-  if(zone==='hand'&&isMon(n)&&!isEx(n)){
+  const mp=phaseOf(z)==='mp1';                                   /* summons, Sets and Spells only in your own Main Phase */
+  if(mp&&zone==='hand'&&isMon(n)&&!isEx(n)){
     const noNS=/Cannot be Normal Summoned|Must be Ritual Summoned/i.test(desc(n))||isRitual(n),lock=nsBlock(z,n);
     if(!noNS){const ns=nsState(n),free=MZ.some(s=>!z[s])?'':'keine freie Monsterzone';
       if(lv(n)<=4){if(!lock)add('Normalbeschwören',ctx=>ruleNS(ctx,n),{pri:1,dis:ns||free});add('Verdeckt setzen',ctx=>ruleNS(ctx,n,true),{dis:ns||free})}
       else if(!lock){const k=tribNeed(n);add(`Tributbeschwörung (${k} Tribut${k>1?'e':''})`,ctx=>ruleTribute(ctx,n,k),{dis:ns||(tribMax(z,n)<k?'zu wenige Monster zum Tributen':'')})}}
   }
-  if(zone==='hand'&&isST(n))add('Setzen',ctx=>ruleSetST(ctx,n));
-  if(SLOTS.includes(zone)&&c&&c.fd&&isMon(n))add('Flippbeschwörung',ctx=>ruleFlip(ctx,n,zone),{pri:1});
+  if(mp&&zone==='hand'&&isST(n))add('Setzen',ctx=>ruleSetST(ctx,n));
+  if(mp&&SLOTS.includes(zone)&&c&&c.fd&&isMon(n))add('Flippbeschwörung',ctx=>ruleFlip(ctx,n,zone),{pri:1});
   /* summons from the Extra Deck: hidden while a lock forbids them, greyed out without materials or a legal zone */
   const exLock=zone==='extra'?ssBlock(z,n,'extra'):'';
-  if(zone==='extra'&&!exLock){
+  if(mp&&zone==='extra'&&!exLock){
     const kind=isSynchro(n)?'Synchrobeschwörung':isLink(n)?'Linkbeschwörung':isXyz(n)?'Xyzbeschwörung':'';
     if(kind){const fz=extraFeasible(z,n),fn=kind==='Xyzbeschwörung'?ctx=>{ctx.src=n;return xyzSummon(ctx,n,'rule')}:ctx=>ruleExtra(ctx,n,kind);
       add(kind,fn,{pri:1,dis:fz,summon:1,sub:matLine(n)})}
   }
   const mon=SLOTS.includes(zone)&&c&&!c.fd&&isMon(n);
   (EFFECTS[n]||[]).forEach((eff,i)=>{
-    if(!inMP1(n,i))return;
+    if(!inPhase(n,i,z))return;
     let ok=false;
     if(eff.at&&eff.at.includes('act'))ok=(zone==='hand'&&(isSpell(n)||eff.handAct))||(SLOTS.includes(zone)&&c&&c.fd&&isST(n));
-    if(!ok&&eff.at)ok=loc==='field'?eff.at.includes('field')&&c&&!c.fd:eff.at.includes(loc);
+    if(!ok&&eff.at)ok=loc==='field'?c&&!c.fd&&(SZ.includes(zone)&&isMon(n)?eff.at.includes('stz'):eff.at.includes('field')):eff.at.includes(loc);
     if(!ok)return;
     if(mon&&(c.neg||effLocked(z,c)))return;                      /* negated by card text, or Primite Lordly Lode */
     const selfSS=(eff.ops||[]).some(o=>o.self==='ss'||(o.rankup&&o.rankup.target==='self'));
@@ -1232,15 +1351,15 @@ function menuFor(n,zone,c,zz){
     if(zone==='extra'&&exLock)return;
     const o=optState(n,i),reqOk=!eff.req||eff.req(z),pre=preBlock(n,i);
     const setNow=turnSteps().some(x=>x.act==='Setzen'&&x.card===n&&x.to===zone&&x.now);
-    const setTurn=eff.at&&eff.at.includes('act')&&isTrapC(n)&&SLOTS.includes(zone)&&c&&c.fd&&!setNow&&!(eff.setTurn&&eff.setTurn(z))?(eff.setTurnCond?'Bedingung für den Setz-Zug nicht erfüllt':'Fallen erst im nächsten Zug (in diesem Zug gesetzt)'):'';
+    const setTurn=eff.at&&eff.at.includes('act')&&isTrapC(n)&&SLOTS.includes(zone)&&c&&c.fd&&!setNow&&(z.turn===1||turnSteps().some(x=>x.act==='Setzen'&&x.card===n&&x.to===zone))&&!(eff.setTurn&&eff.setTurn(z))?(eff.setTurnCond?'Bedingung für den Setz-Zug nicht erfüllt':'Fallen erst im nächsten Zug (in diesem Zug gesetzt)'):'';
     let base='';
     if(eff.proc&&zone==='extra'&&eff.ops[0]&&eff.ops[0].rankup){const r=eff.ops[0].rankup;if(!candsFrom(z,['field'],(x,zq,c2,cc)=>!cc.fd&&isXyz(x)&&(!r.baseF||r.baseF(x,cc)),{picks:[]}).length)base='kein passendes Xyz-Monster auf dem Feld'}
     if(eff.proc&&zone!=='extra'&&!MZ.some(s=>!z[s]))base='keine freie Monsterzone';
     if(eff.proc&&!base){const need=op=>typeof op.n==='number'?op.n:Array.isArray(op.n)?op.n[0]:1;
       const short=(eff.cost||[]).find(op=>op.pick&&!op.opt&&candsFrom(z,op.from,op.f,{picks:[],types:[],src:n,zone},op).length<need(op));if(short)base='fehlt: '+short.pick}
-    add(eff.l,()=>runEffect(n,zone,i),{dis:o.block||setTurn||pre||base||(!reqOk?'Bedingung nicht erfüllt':''),sub:[eff.cond,eff.setTurnCond,o.warn].filter(Boolean).join(' · '),eff:1,i,summon:eff.proc&&zone==='extra'?1:0,pri:!items.length});
+    add(eff.l,()=>runEffect(n,zone,i),{dis:o.block||(impulseBlock(n,eff)?'gesperrt (Dominus Impulse aus der Hand)':'')||setTurn||pre||base||(zone==='hand'&&eff.handReq&&!eff.handReq(z)?'aus der Hand nur, wenn du keine Karten kontrollierst':'')||(!reqOk?'Bedingung nicht erfüllt':''),sub:[eff.cond,eff.setTurnCond,o.warn].filter(Boolean).join(' · '),eff:1,i,summon:eff.proc&&zone==='extra'?1:0,pri:!items.length});
   });
-  if(zone==='hand'&&isSpell(n)&&!(EFFECTS[n]||[]).some(e=>e.at&&e.at.includes('act')))add('Aktivieren',async ctx=>{const z2=cur(),slot=firstFree(z2,SZ);if(slot){await mv(ctx,{act:'Aktivieren',card:n,from:'hand',to:slot,cause:'rule'});if(!stays(n))await mv(ctx,{act:'Aufgelöst',card:n,from:slot,to:'gy',cause:'rule'})}});
+  if(mp&&zone==='hand'&&isSpell(n)&&!(EFFECTS[n]||[]).some(e=>e.at&&e.at.includes('act')))add('Aktivieren',async ctx=>{const z2=cur(),slot=firstFree(z2,SZ);if(slot){await mv(ctx,{act:'Aktivieren',card:n,from:'hand',to:slot,cause:'rule'});if(!stays(n))await mv(ctx,{act:'Aufgelöst',card:n,from:slot,to:'gy',cause:'rule'})}});
   return items;
 }
 
@@ -1282,6 +1401,9 @@ function renderList(){
     return `<div class="row"><span class="cnt">${k}×</span><button class="nm" data-info="${esc(n)}" data-sec="${S.tab}">${thumb(n)}<span>${esc(n)}</span></button>${addB}</div>`;
   }).join('')||(phRow?'':'<div class="emptybox">Keine Karte gefunden.</div>');
 }
+const nextPh=z=>!OPP_DECKS.has(S.deck)?null:{mp1:{l:'End Phase',p:'End Phase'},end:{l:'Zug des Gegners',p:'Main Phase 1'},opp:{l:'End Phase des Gegners',p:'End Phase'}}[phaseOf(z)]||null;
+function goPhase(){const c=combo(),x=c&&nextPh(cur());if(!x)return;stopPlay();c.steps.splice(S.cur,0,{id:uid(),act:'Phase',card:'',from:'',to:'',fd:0,note:'',phase:x.p});S.cur++;save(c);render()}
+const phTitle=(steps,i)=>{let t=1,ph=2;for(const s of steps.slice(0,i+1))if(s.act==='Phase'){const k=PHASES.indexOf(s.phase);if(k<ph)t++;ph=k}return ph===5?(t>1?'End Phase des Gegners':'End Phase'):t>1?'Zug des Gegners':'Phase: '+PHASES[ph]};
 function renderBoard(){
   const c=combo(),{z}=sim(c,S.cur),last=c&&S.cur>0?c.steps[S.cur-1]:null,P=S.place,justAt=last&&last.to?last.to:null;
   try{SRC=c&&!busy?summonSources(z):{deck:[],extra:[]}}catch(e){console.error(e);SRC={deck:[],extra:[]}}
@@ -1302,7 +1424,7 @@ function renderBoard(){
   $('#hand').innerHTML=z.hand.length?z.hand.map((x,i)=>`<button class="z" data-hand="${i}" data-name="${esc(x.n)}" aria-label="Hand: ${esc(x.n)}">${cardHtml(x,justAt==='hand'&&i===z.hand.length-1)}</button>`).join(''):`<span class="empty-hint">${c?'Leere Hand. Mit + in der Deckliste Karten zur Starthand legen.':'Mit + in der Deckliste eine Starthand legen, dann Karten anklicken.'}</span>`;
   $('#handInfo').textContent=`${z.hand.length} Karten · Deck ${z.deck.length}`;
   const locks=c?activeLocks(z):[];
-  $('#duel').innerHTML=`<span class="ph"><i class="on">Main Phase 1</i></span><span class="turn">dein Zug, ohne Gegner</span><span class="lp"><b>${z.lp}</b> LP</span>`+locks.map(L=>`<span class="lock" title="${esc(L.src)}">🔒 ${esc(L.l)}</span>`).join('');
+  $('#duel').innerHTML=`<span class="ph"><i class="on">${z.phase==='End Phase'?'End Phase':'Main Phase 1'}</i></span><span class="turn">${z.turn>1?'Zug des Gegners':'dein Zug, ohne Gegner'}</span>${c&&nextPh(z)?`<button data-ph="1">${nextPh(z).l} ▸</button>`:''}<span class="lp"><b>${z.lp}</b> LP</span>`+locks.map(L=>`<span class="lock" title="${esc(L.src)}">🔒 ${esc(L.l)}</span>`).join('')+(impulseOn()?'<span class="lock" title="Dominus Impulse">🔒 keine LIGHT-, EARTH- und WIND-Monstereffekte</span>':'');
   const n=c?c.steps.length:0;$('#pos').textContent=S.cur===0?`Start · ${n} Schritte`:`Schritt ${S.cur} von ${n}`;
   $('#tPrev').disabled=$('#tFirst').disabled=S.cur===0;$('#tNext').disabled=$('#tLast').disabled=S.cur>=n;$('#tPlay').disabled=n===0;
   $('#tPlay').textContent=playT?'Stopp':'Abspielen';
@@ -1320,12 +1442,12 @@ function stepRoute(s){
 function renderSteps(){
   const c=combo(),L=$('#stepList');
   if(!loaded){L.innerHTML='<li class="emptybox">Lade Combos…</li>';$('#stepCount').textContent='';return}
-  if(!c){L.innerHTML=`<li class="emptybox"><p>Noch keine Combo für ${esc(deckObj().name)}.</p><p>Lege mit + in der Deckliste eine Starthand und klicke dann Karten an. Simuliert wird deine Main Phase 1 ohne Gegner: Du siehst nur Aktionen, die Regeln oder Kartentext dann erlauben.</p><button data-new="1">Neue Combo anlegen</button></li>`;$('#stepCount').textContent='';return}
+  if(!c){L.innerHTML=`<li class="emptybox"><p>Noch keine Combo für ${esc(deckObj().name)}.</p><p>Lege mit + in der Deckliste eine Starthand und klicke dann Karten an. Simuliert wird deine Main Phase 1 ohne Gegner${OPP_DECKS.has(S.deck)?', danach auf Knopfdruck die End Phase und der Zug des Gegners':''}: Du siehst nur Aktionen, die Regeln oder Kartentext dann erlauben.</p><button data-new="1">Neue Combo anlegen</button></li>`;$('#stepCount').textContent='';return}
   const {errs}=sim(c,S.cur);
   $('#stepCount').textContent=`${c.steps.length} Schritte`;
   let h=`<li class="st${S.cur===0?' cur':''}"><button class="no" data-go="0">0</button><button class="tx" data-go="0"><span class="act">Starthand</span><div class="rt">${c.hand.length?c.hand.map(esc).join(', '):'noch leer'}</div></button><span></span></li>`;
   c.steps.forEach((s,i)=>{
-    const route=stepRoute(s),title=s.act==='Phase'?'Phase: '+s.phase:s.act==='LP'?`LP ${s.lp>0?'+':''}${s.lp}`:s.act;
+    const route=stepRoute(s),title=s.act==='Phase'?phTitle(c.steps,i):s.act==='LP'?`LP ${s.lp>0?'+':''}${s.lp}`:s.act;
     h+=`<li class="st${S.cur===i+1?' cur':''}${errs[i]?' bad':''}${s.act==='Phase'?' phase':''}"><button class="no" data-go="${i+1}">${i+1}</button>
     <button class="tx" data-go="${i+1}"><span class="act">${esc(title)}</span>${s.card?` <span class="chip ${frameCls(s.card)}">${esc(s.card)}</span>`:''}${route?`<div class="rt">${esc(route)}${s.fd&&s.from!==s.to?' · verdeckt':''}</div>`:''}${errs[i]?`<div class="er">${esc(errs[i])}</div>`:''}</button>
     <span class="ops"><button data-up="${i}" aria-label="Nach oben" ${i?'':'disabled'}>↑</button><button data-down="${i}" aria-label="Nach unten" ${i<c.steps.length-1?'':'disabled'}>↓</button><button data-del="${i}" aria-label="Schritt löschen">✕</button></span>
@@ -1424,6 +1546,7 @@ document.addEventListener('click',e=>{
   if(d.info){openCard(d.info,'list-'+d.sec);return}
   if(d.addhand){if(busy)return;addHand(d.addhand);if(!$('#ov').hidden)openCard(d.addhand,'list-main');return}
   if(d.close){closeSheet();return}
+  if(d.ph){if(busy||S.place)return;goPhase();return}
   if(d.mi!==undefined&&sheetCtx&&sheetCtx.card){const it=sheetCtx.card.items[+d.mi];closeSheet();if(it.eff)run(()=>it.fn());else run(ctx=>it.fn(ctx));return}
   if(d.unhand){const c=combo(),i=c.hand.indexOf(sheetCtx.card.n);if(i>=0){c.hand.splice(i,1);save(c)}closeSheet();render();return}
   if(d.pick&&sheetCtx&&sheetCtx.pile){const zone=sheetCtx.pile;if(zone==='deck'||zone==='extra'&&false){openCard(d.pick,'list-x');return}openCard(d.pick,zone);return}

@@ -1,7 +1,11 @@
 # Slifer Deck („Slifer Rolad Deck“)
-Stand: 14.12.2026 (/update-Scan 8: Main 40, Extra 14, Side 12). Quelle: Dueling Nexus Deck-Editor (Link privat), Nexus-Banlist „2026.10 TCG“. β = Vorab-Karte, (OCG) = noch nicht im TCG. (V) verboten, (L) limitiert, (SL) semi-limitiert.
+Stand: 29.12.2026 (Scan 9: Main 40, Extra 15, Side 12). Quelle: Dueling Nexus Deck-Editor (Link privat), Nexus-Banlist „2026.10 TCG“. β = Vorab-Karte, (OCG) = noch nicht im TCG. (V) verboten, (L) limitiert, (SL) semi-limitiert.
 
-## AKTUELL: Scan 8 (14.12.2026) – Main 40 / Extra 14 / Side 12
+## AKTUELL: Scan 9 (29.12.2026) – Main 40 / Extra 15 / Side 12
+Einzige Änderung ggü. Scan 8: Extra +Firewall Dragon 1 (ID 5043010, Banlist TCG frei). Extra damit voll. Musketeers haben auf Nexus jetzt die ID 97426608.
+Firewall Dragon (Link-4, Cyberse, 2+ Monster, Pfeile oben/links/rechts/unten; Text geprüft 29.12.): Quick, einmal solange er offen liegt: Monster von Feld/Friedhof auf die Hand, bis zur Zahl der wechselseitig verlinkten Monster. Wird ein Monster, auf das er zeigt, im Kampf zerstört oder in den Friedhof gelegt: 1 Cyberse aus der Hand beschwören. Im Simulator Partner für die wechselseitige Verlinkung: S:P Little Knight (Pfeile links/rechts) direkt daneben; I:P Masquerena geht nicht.
+
+## Scan 8 (14.12.2026) – Main 40 / Extra 14 / Side 12
 Änderung ggü. Scan 7: Main −Guardian Slime 2, Kuriboh - Multiply! 2→3, Mind Shuffle 1→2 (beide aus dem Side). Extra −Egyptian God Slime 2, +W:P Fancy Ball 1 (1 Platz frei). Side −Kuriboh 1, −Mind Shuffle 1. Banlist: W:P Fancy Ball frei, sonst nichts Neues.
 Damit erledigt: offener Punkt „Guardian Slime/Egyptian God Slime ohne Ra-Karten fraglich“ und die Rang-10-Ideen dafür.
 W:P Fancy Ball (Link-3, DARK Cyberse, 2400, 2+ Effektmonster; Text geprüft 14.12.): (1) Quick, wenn der Gegner einen Monstereffekt auf Feld/Friedhof aktiviert: diese Karte bis zur End Phase verbannen → negieren + verbannen, **nur wenn sie in diesem Zug spezialbeschworen wurde** (also v. a. im Gegnerzug, z. B. über Masquerena). (2) Quick in der Main Phase des Gegners: sofort Linkbeschwörung, dabei darf 1 gegnerisches Link-2-oder-niedriger als Material dienen; keine Link-Effekte als Antwort. Jeder Effekt 1× pro Zug.
@@ -12,7 +16,7 @@ Banlist 2026.10 TCG: alles frei; Griffoh, Droll, Monster Reborn je 1× (L). Dark
 **Main – Monster (25):** Slifer 2 · Musketeers 3 (OCG) · Magician of Dark Chaos 1 · BLS Soldier of L&D 1 · Black Chaos 3 · Skull Archfiend of Chaos 1 · Griffoh 1 (L) · Kuriboh - Multiply! 3 · Ash 3 · Ghost Ogre 3 · Fuwalos 3 · Droll 1 (L)
 **Main – Zauber (11):** Counterattack Hand 2 (OCG) · Thunderforce Attack 1 · Seventh Tachyon 2 · Light and Darkness Ritual 1 · Ragged Records of Rites 3 · The Gaze of Timaeus 1 · Monster Reborn 1 (L)
 **Main – Fallen (4):** The Revived Sky God 1 · Lightning Blast 1 (OCG) · Mind Shuffle 2
-**Extra (14):** Dark Magician of Destruction · Master of Chaos · Dark Paladin - Wave-Motion (OCG) · Number C105 · Underworld Goddess of the Closed World · Accesscode Talker · Mediclius the Extraordinary Power Patron · Selene, Queen of the Master Magicians · Cyberse Contract Witch · S:P Little Knight · I:P Masquerena · W:P Fancy Ball · Dyna Mondo · Relinquished Anima
+**Extra (15):** Firewall Dragon · Dark Magician of Destruction · Master of Chaos · Dark Paladin - Wave-Motion (OCG) · Number C105 · Underworld Goddess of the Closed World · Accesscode Talker · Mediclius the Extraordinary Power Patron · Selene, Queen of the Master Magicians · Cyberse Contract Witch · S:P Little Knight · I:P Masquerena · W:P Fancy Ball · Dyna Mondo · Relinquished Anima
 **Side (12):** Celtic Mystic 1 · The Great Gallant Bandit 3 · Ra Sphere Mode 2 · The True Sun God 1 · Counterattack Hand 1 · Spell Shattering Sword 1 · Infinite Impermanence 3
 
 ## Scan 7 (13.12.2026 nachts, überholt)
@@ -184,7 +188,7 @@ Meine Einschätzung: ja, insgesamt stärker. Gründe: Musketeers decken Slifers 
 Reste aus Sun God: Slime-Falle (Suche tot) und Lava Golem (braucht Sun-God-Monster) → raus. Extra neu denken: Stufe 8 (BLS/Magician/Black Chaos) → Rang 8; S:P Little Knight / Masquerena bleiben gut. Offen: Testhände auf Nexus.
 
 ## Combo-Simulator (13.12.2026)
-Slifer Rolad (Scan 8, 40/14/12) ist im Simulator (Version 13, 14.12.2026; W:P Fancy Ball ergänzt, Effekte im Gegnerzug wie üblich ausgeblendet): https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
+Slifer Rolad (Scan 9, 40/15/12) ist im Simulator (Version 14, 29.12.2026; Firewall Dragon ergänzt, Effekte im Gegnerzug wie üblich ausgeblendet): https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
 - Alle Main-, Extra- und Side-Karten haben Effekte. Neu in der Engine: Tribute mit „als 3 Tribute“ (Musketeers), Ritual mit Griffoh als ganzem Tribut, gesetzte Fallen „diesen Zug aktivierbar“ (Griffoh → Mind Shuffle), Lock „nur Xyz“ (Seventh Tachyon), Celtic-Mystic-Lock.
 - Counterattack Hand und Lightning Blast: Nexus-IDs 100264005/006, in ygoprodeck unter 100457005/006 (offizieller Text und Bild, seit Version 12). Verweis in tools/manual_cards.json.
 - Grenzen: Effekte im gegnerischen Zug ausgeblendet; „ordnungsgemäß beschworen“ wird nicht geprüft (Black Chaos aus dem Friedhof wird Master of Chaos trotzdem angeboten); Guardian Slimes Schadensbedingung nicht modelliert.
