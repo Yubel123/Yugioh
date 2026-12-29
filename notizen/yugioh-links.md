@@ -10,6 +10,7 @@ Deckliste immer zuerst hier per Browser (Opera) neu einlesen, nicht nachfragen. 
 | Shaddoll Infernoid | (Nexus-Editor-Link, privat) | notizen/infernoid-shaddoll-deck.md |
 | Phantom Knights | (Nexus-Editor-Link, privat) | notizen/phantom-knights-deck.md (Texte: notizen/phantom-knights-cards.md) |
 | Slifer Rolad (im Aufbau; zwischenzeitlich „Slifer Sun God Deck“) | (Nexus-Editor-Link, privat) | notizen/slifer-deck.md |
+| Ashtra (aus YouTube-Short, 29.12.2026) | (noch nicht auf Nexus gespeichert; Import über `decks/ashtra.ydk`) | notizen/ashtra-deck.md |
 
 Auslesen: Seite öffnen, Karten-IDs aus den Bild-URLs (`card-images/common/<id>.jpg`) in Reihenfolge lesen, Zählung „Main/Extra/Side [n]“ zum Aufteilen, Namen über db.ygoprodeck.com (`cardinfo.php?id=`); unbekannte IDs sind meist Alternativ-Artworks → id-1 probieren oder Kartenbild ansehen.
 

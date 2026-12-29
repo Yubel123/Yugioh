@@ -10,13 +10,14 @@ Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor
 |---|---|
 | `gespraech.md` | Lesbare Fassung des ganzen Gesprächs (01.–28.12.2026): Nutzer, Claude, Werkzeugaufrufe als Kurzzeile |
 | `notizen/` | Arbeitsnotizen (bisher `notizen/` in der Cloud). Einstieg: `notizen/yugioh-links.md` (Nexus-Links, Regeln, Banlist) |
+| `decks/` | Decklisten als YDK-Datei zum Importieren |
 | `skills/update`, `skills/eval-duel` | Eigene Skills (`/update`, Duell-Auswertung) |
 | `einstellungen/CLAUDE.md` | Globale Nutzerpräferenz (ausdiskutieren statt zustimmen) |
 | `combo-simulator/` | Quellcode des Combo-Simulators (index.html, tools/build.py, tools/nexus_scan.json, tools/manual_cards.json). cards.json, decks.json und img/ sind Build-Ausgabe: `cd combo-simulator && python3 tools/build.py` |
 
 ## Nutzer und Regeln
 - Deutsch antworten. Spielt auf Dueling Nexus als yubel12322. Hauptgegner: Gegner.
-- Decks: Blue-Eyes (Hauptdeck), Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad.
+- Decks: Blue-Eyes (Hauptdeck), Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad, Ashtra (neu, noch nicht auf Nexus).
 - Kartentexte immer nachschlagen (db.ygoprodeck.com), nie aus dem Gedächtnis. OPT beachten. Main, Extra und Side betrachten.
 - Decklisten immer zuerst per Opera aus den Nexus-Links neu einlesen (neue Tabs; bestehende Editor-Tabs nie neu laden).
 - Banlist bei jeder Empfehlung prüfen; neue OCG-/β-Karten ausgenommen.
@@ -24,7 +25,8 @@ Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor
 - Grenzen: nichts kaufen, nicht einloggen, Cardmarket-Wants nicht ändern, keine Bot-Schutz-Umgehung, E-Mail des Nutzers nie nach außen.
 - Ideen ausdiskutieren, Ergebnis kurz festhalten.
 
-## Letzter Stand (14.12.2026, gespeichert 28.12.)
+## Letzter Stand (29.12.2026)
+- **Ashtra** (neu, 29.12.): Liste aus einem YouTube-Short abgelesen, Main 40, Extra 15, kein Side. Import-Datei `decks/ashtra.ydk`, Details `notizen/ashtra-deck.md`. Noch offen: auf Nexus speichern (macht der Nutzer), dann in den Simulator aufnehmen, Side Deck.
 - **Slifer Rolad**, Scan 8: Main 40, Extra 14 (1 Platz frei), Side 12. Guardian Slime und Egyptian God Slime sind raus. Kuriboh - Multiply! 3, Mind Shuffle 2, W:P Fancy Ball neu. Details: `notizen/slifer-deck.md`.
 - **Combo-Simulator**, Version 13, mit allen 5 Decks: https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
   - Bei jedem Update alle Nexus-Listen neu einlesen, `python3 tools/build.py`, neu veröffentlichen.
