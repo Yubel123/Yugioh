@@ -103,7 +103,7 @@ Ashtra ist im Simulator (seit Version 14, aktuelle Liste seit Version 15). Nur b
 Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version ≈ 566 € inkl. Versand, gewählte Version mit Harmonia ≈ 236 €, ganz ohne Harmonia ≈ 119 €.
 - **Kostentreiber:** 3× Dominus Impulse (128 €), 3× Fydraulis Harmonia (118 €), 2× Pot of Sloth (104 €), 2× Hey, Space Trunade! (98 €) = 79 %.
 - **Ohne Tamayori/Yoami gerechnet** (noch nicht auf Deutsch/Englisch). Kommt Tamayori, konkurriert sie mit Mo Ye um die Normalbeschwörung: dann neu entscheiden.
-- **Entschieden (29.12.2026): Harmonia bleibt, Impulse geht raus.** Kaufversion:
+- **Entschieden (29.12.2026): Harmonia bleibt, Impulse geht raus.** Kaufversion (Import-Datei `decks/ashtra-kaufversion.ydk`):
   - Main (40): 3 Akasuna, 3 Mikumari, 3 Yoa, 3 First Penguin, 3 Fydraulis Harmonia, 3 Swordsoul of Mo Ye, 3 Fuwalos, 3 Ash, 3 Ghost Ogre, 1 Droll, 2 Swordsoul Emergence, 2 Ashtrashen, 1 Terraforming, 2 Domain, 1 Howl, 1 Web, 3 Impermanence
   - Extra (15): Nexus-Liste mit S:P statt Yoami und Swordsoul Grandmaster - Chixiao statt Packbit
   - Side (15): 3 Effect Veiler, 1 Kuzuha, 1 Ashtrashen, 1 Prosperity (L), 3 Typhoon, 1 Harpie's Feather Duster (L), 2 Lightning Storm, 3 Dark Ruler No More
