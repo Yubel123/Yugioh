@@ -17,7 +17,7 @@ Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor
 
 ## Nutzer und Regeln
 - Deutsch antworten. Spielt auf Dueling Nexus als yubel12322. Hauptgegner: Gegner.
-- Decks: Blue-Eyes (Hauptdeck), Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad, Ashtra (neu, noch nicht auf Nexus).
+- Decks: Blue-Eyes (Hauptdeck), Shaddoll, Shaddoll Infernoid, Phantom Knights, Slifer Rolad, Ashtra.
 - Kartentexte immer nachschlagen (db.ygoprodeck.com), nie aus dem Gedächtnis. OPT beachten. Main, Extra und Side betrachten.
 - Decklisten immer zuerst per Opera aus den Nexus-Links neu einlesen (neue Tabs; bestehende Editor-Tabs nie neu laden).
 - Banlist bei jeder Empfehlung prüfen; neue OCG-/β-Karten ausgenommen.
@@ -26,9 +26,9 @@ Plugin: Der Nutzer erstellt ein Plugin, das Claude lesen muss. Liegt es vor, vor
 - Ideen ausdiskutieren, Ergebnis kurz festhalten.
 
 ## Letzter Stand (29.12.2026)
-- **Ashtra** (neu, 29.12.): Liste aus einem YouTube-Short abgelesen, Main 40, Extra 15, kein Side. Import-Datei `decks/ashtra.ydk`, Details `notizen/ashtra-deck.md`. Im Simulator seit Version 14. Noch offen: auf Nexus speichern (macht der Nutzer), Side Deck.
+- **Ashtra** (neu, 29.12.): eigenes Nexus-Deck, Main 40, Extra 15, Side 15; mit Tamayori 3 und Yoami (beide noch ohne TCG-Datum). Details `notizen/ashtra-deck.md`, Import-Datei `decks/ashtra.ydk`.
 - **Slifer Rolad**, Scan 9 (29.12.): Main 40, Extra 15 (neu: Firewall Dragon), Side 12. Guardian Slime und Egyptian God Slime sind raus. Kuriboh - Multiply! 3, Mind Shuffle 2, W:P Fancy Ball neu. Details: `notizen/slifer-deck.md`.
-- **Combo-Simulator**, Version 14, mit allen 6 Decks (bei Ashtra auch End Phase und Zug des Gegners): https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
+- **Combo-Simulator**, Version 15, mit allen 6 Decks (bei Ashtra auch End Phase und Zug des Gegners): https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH
   - Bei jedem Update alle Nexus-Listen neu einlesen, `python3 tools/build.py`, neu veröffentlichen.
   - Neue OCG-Karten: Nexus-ID ≠ ygoprodeck-ID, also nach dem Namen suchen. Verweise stehen in `tools/manual_cards.json`.
 - Andere 4 Decks: seit dem Scan vom 14.12. auf Nexus nicht geändert (laut Deckübersicht 29.12.).

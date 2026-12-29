@@ -10,9 +10,9 @@ Deckliste immer zuerst hier per Browser (Opera) neu einlesen, nicht nachfragen. 
 | Shaddoll Infernoid | (Nexus-Editor-Link, privat) | notizen/infernoid-shaddoll-deck.md |
 | Phantom Knights | (Nexus-Editor-Link, privat) | notizen/phantom-knights-deck.md (Texte: notizen/phantom-knights-cards.md) |
 | Slifer Rolad (im Aufbau; zwischenzeitlich „Slifer Sun God Deck“) | (Nexus-Editor-Link, privat) | notizen/slifer-deck.md |
-| Ashtra (aus YouTube-Short, 29.12.2026) | (noch nicht auf Nexus gespeichert; Import über `decks/ashtra.ydk`) | notizen/ashtra-deck.md |
+| Ashtra | (Link privat) | notizen/ashtra-deck.md |
 
 Auslesen: Seite öffnen, Karten-IDs aus den Bild-URLs (`card-images/common/<id>.jpg`) in Reihenfolge lesen, Zählung „Main/Extra/Side [n]“ zum Aufteilen, Namen über db.ygoprodeck.com (`cardinfo.php?id=`); unbekannte IDs sind meist Alternativ-Artworks → id-1 probieren oder Kartenbild ansehen.
 
 ## Combo-Simulator: Regel bei jeder Aktualisierung (Nutzerwunsch 08.12.2026)
-Bei **jedem** Update des Simulators (https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH) **alle** Editor-Links oben per Opera neu einlesen (neue Tabs, bestehende nicht neu laden), IDs in `combo-simulator/tools/nexus_scan.json` eintragen, `python3 tools/build.py` ausführen (baut decks.json, cards.json, img/ neu und zeigt die Änderungen) und geänderte Listen hier in /areas nachziehen. Neue Decks im Simulator brauchen außerdem EFFECTS-Einträge in index.html. Decks im Simulator: Blue-Eyes, Shaddoll, Infernoid, Phantom Knights, Slifer Rolad (seit 13.12.2026), Ashtra (seit 29.12.2026, Quelle bis zum Nexus-Link: `decks/ashtra.ydk`). Karten ohne ygoprodeck-Eintrag (neue OCG) in `tools/manual_cards.json`.
+Bei **jedem** Update des Simulators (https://claude.ai/artifact/6AXkGgrPxJYFV7ah6ZQSkH) **alle** Editor-Links oben per Opera neu einlesen (neue Tabs, bestehende nicht neu laden), IDs in `combo-simulator/tools/nexus_scan.json` eintragen, `python3 tools/build.py` ausführen (baut decks.json, cards.json, img/ neu und zeigt die Änderungen) und geänderte Listen hier in /areas nachziehen. Neue Decks im Simulator brauchen außerdem EFFECTS-Einträge in index.html. Decks im Simulator: Blue-Eyes, Shaddoll, Infernoid, Phantom Knights, Slifer Rolad (seit 13.12.2026), Ashtra (seit 29.12.2026). Karten ohne ygoprodeck-Eintrag (neue OCG) in `tools/manual_cards.json`.
