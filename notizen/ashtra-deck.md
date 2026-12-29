@@ -99,6 +99,15 @@ Ashtra ist im Simulator (seit Version 14, aktuelle Liste seit Version 15). Nur b
 - Durchgespielt: Penguin → Mikumari → Yoa → Domain, im Gegnerzug Domain + Mikumari → Ashtraya · Ashtrashen → Akasuna + Kuzuha, Howl + Akasuna → Susanoo samt End Phase · Web, Shenshen, Prosperity, Fydraulis, Packbit, Sperre durch Dominus Impulse aus der Hand.
 - Grenzen: keine Gegnerkarten auf dem Feld (Teileffekte auf Gegnerkarten „Überspringen“); Prosperity zeigt das ganze Deck statt der obersten 3/6 Karten; Kuzuhas Zerstörung, Dragites Aufdecken und Wind Pegasus’ Zerstörung sind ausgeblendet, weil sie nur gegen Gegnerkarten sinnvoll sind; Fydraulis’ und Prosperitys Nachteile stehen nur als Hinweis da.
 
+## Kaufliste und Budget-Version (29.12.2026)
+Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version ≈ 566 € inkl. Versand, Budget-Version ≈ 119 €.
+- **Kostentreiber:** 3× Dominus Impulse (128 €), 3× Fydraulis Harmonia (118 €), 2× Pot of Sloth (104 €), 2× Hey, Space Trunade! (98 €) = 79 %.
+- **Platzhalter, bis Tamayori und Yoami auf Deutsch/Englisch erscheinen:** +1 Kuzuha, +1 Prosperity (beide aus dem Side), +1 First Penguin; S:P statt Yoami im Extra.
+- **Budget-Tausch (Vorschlag, noch nicht entschieden):** Impulse + Harmonia → 3 Swordsoul of Mo Ye + 3 Swordsoul Emergence; Packbit → Swordsoul Grandmaster - Chixiao; Side: Trunade + Sloth → 1 Harpie's Feather Duster (L), 2 Lightning Storm, 3 Dark Ruler No More, 2 Nibiru.
+- **Linie:** Mo Ye (Mikumari oder Swordsoul-Karte zeigen) → Token → Chixiao, 1 ziehen → Chixiao sucht Emergence → Emergence sucht Mikumari (Wyrm, weil Synchro auf dem Feld) → Falle setzen, Mikumari nimmt sie zurück. Nach First Penguins Sucheffekt geht Chixiao nicht (nur WATER).
+- Dominus Purge ist kein Ersatz: Aus der Hand sperrt es DARK/WATER/FIRE, also Mikumari und Akasuna.
+- Beim Aufrüsten zuerst Harmonia, dann Impulse.
+
 ## Offen
 - Testhände und Duelle; Verhältnis Tamayori/First Penguin beobachten.
 - Im Simulator kommen nur Main-Karten auf die Starthand; Side-Karten sind dort nur einsehbar (wie bei allen Decks).
