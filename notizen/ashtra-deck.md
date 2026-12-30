@@ -116,6 +116,12 @@ Preisliste als Dokument „Ashtra – Preisliste mit Versand“. Volle Version �
 - Dominus Purge ist kein Ersatz: Aus der Hand sperrt es DARK/WATER/FIRE, also Mikumari und Akasuna.
 
 - **Cardmarket-Wants (29.12.2026):** `decks/ashtra-cardmarket-wants.txt` = englische Preisliste 1:1 (35 verschiedene, 66 Karten, ohne Swordsoul). Der Nutzer legt die Wants-Liste selbst an und fügt den Text ein; danach per Mehrfachbearbeitung Sprache Englisch setzen.
+- **Ashtra Budget (Nexus, eingelesen 30.12.2026, 40/15/14):**
+  - Main: 3 Akasuna the Battle Ashtra, 3 Mikumari the Banisher Ashtra, 3 Yoa the Plague Ashtra, 1 Kuzuha the Hex Ashtra, 3 Ashtrata Tamayori, 3 Mulcharmy Fuwalos, 3 Ash Blossom & Joyous Spring, 3 Ghost Ogre & Snow Rabbit, 3 Effect Veiler, 1 Droll & Lock Bird, 2 Ashtrashen - Gate to the Worlds Beyond, 2 Piri Reis Map, 1 Terraforming, 1 Pot of Prosperity, 1 One for One, 2 Ashtra's Domain, 1 Ashtra's Howl, 1 Ashtra's Web, 3 Infinite Impermanence
+  - Extra: 2 Ashtraja Susanoo, 2 Ashtraya Mikumari-no-Mikoto, 2 Ashtrama Yoami, 1 Kewl Tune B2B, 1 Tenyi Spirit - Mula Adhara, 1 Baxia, Brightness of the Yang Zing, 1 Stardust Dragon - Victim Sanctuary, 1 Stardust Warrior, 1 Virtual World Kyubi - Shenshen, 1 Psychic End Punisher, 1 Adamancipator Risen - Dragite, 1 Super Starslayer TY-PHON - Sky Crisis
+  - Side: 1 Bystial Dis Pater, 1 Ekhajar, Descendant Dragon of the Ice Barrier, 1 Accel Synchro Stardust Dragon, 1 Stardust Dragon, 1 Enigmaster Packbit, 1 S:P Little Knight, 3 Mulcharmy Purulia, 2 Artifact Lancea, 3 Solemn Accusation
+  - Noch nicht in der TCG: Tamayori, Yoami, Ekhajar (zusammen 6 Karten). Banlist TCG 2026.10: passt.
+  - Wants-Text ohne diese 6: `decks/ashtra-budget-cardmarket-wants.txt` (63 Karten). Teuerster Posten: 3 Solemn Accusation, Englisch ≥ EX aus Deutschland ab 40 €/Stück, 3 Stück 124 €.
 
 ## Offen
 - Testhände und Duelle; Verhältnis Tamayori/First Penguin beobachten.
